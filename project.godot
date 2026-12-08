@@ -50,7 +50,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/AutoKey_SpriteFrames/plugin.cfg", "res://addons/cheatsheet_viewer/plugin.cfg", "res://addons/godot_git/plugin.cfg", "res://addons/godot_vim/plugin.cfg", "res://addons/live_mixer/plugin.cfg", "res://addons/maaacks_game_template/plugin.cfg", "res://addons/maaacks_music_controller/plugin.cfg", "res://addons/maaacks_ui_sound_controller/plugin.cfg")
+enabled=PackedStringArray("res://addons/AutoKey_SpriteFrames/plugin.cfg", "res://addons/cheatsheet_viewer/plugin.cfg", "res://addons/godot_git/plugin.cfg", "res://addons/godot_vim/plugin.cfg", "res://addons/live_mixer/plugin.cfg", "res://addons/maaacks_game_template/plugin.cfg", "res://addons/maaacks_music_controller/plugin.cfg", "res://addons/maaacks_ui_sound_controller/plugin.cfg", "res://addons/plugin_updater/plugin.cfg")
 
 [internationalization]
 
@@ -81,7 +81,8 @@ disable_install_audio_busses=true
 plugins={
 "res://addons/maaacks_game_template/": "https://github.com/Maaack/Godot-Game-Template",
 "res://addons/maaacks_music_controller/": "https://github.com/Maaack/Godot-Music-Controller",
-"res://addons/maaacks_ui_sound_controller/": "https://github.com/Maaack/Godot-UI-Sound-Controller"
+"res://addons/maaacks_ui_sound_controller/": "https://github.com/Maaack/Godot-UI-Sound-Controller",
+"res://addons/plugin_updater/": "https://github.com/Maaack/Godot-Plugin-Updater"
 }
 
 [rendering]
