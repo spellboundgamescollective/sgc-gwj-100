@@ -10,9 +10,9 @@ extends MainMenu
 
 var animation_state_machine : AnimationNodeStateMachinePlayback
 
-@onready var continue_game_button = %ContinueGameButton
-@onready var level_select_button = %LevelSelectButton
-@onready var new_game_confirmation = %NewGameConfirmation
+@onready var continue_game_button:Button = %ContinueGameButton
+@onready var level_select_button:Button = %LevelSelectButton
+@onready var new_game_confirmation:PanelContainer = %NewGameConfirmation
 
 func load_game_scene() -> void:
 	GameState.start_game()
