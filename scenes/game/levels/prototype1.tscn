@@ -1,5 +1,18 @@
 [gd_scene format=3 uid="uid://dkeqnxu0aek1p"]
 
+[ext_resource type="PackedScene" uid="uid://3f2wwukydfle" path="res://ant.tscn" id="1_i1kd0"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_b5j86"]
+vertices = PackedVector2Array(70.640625, 144.74219, 412.10156, 102.296875, 417.10156, 615.96094, 127.3125, 934.14844, 1732, 961.8203, 1234.0391, 619.03906, 1732, 57, 1232.0391, 57)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 3, 2, 5), PackedInt32Array(6, 4, 5, 7)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(60, 136, 118, 944, 1742, 972, 1742, 47, 1222, 47, 1224, 609, 427, 606, 422, 91)])
+
 [node name="Prototype1" type="Node2D" unique_id=998696983]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=840994295]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=2106894690]
+navigation_polygon = SubResource("NavigationPolygon_b5j86")
+
+[node name="Ant" parent="." unique_id=23168265 instance=ExtResource("1_i1kd0")]
+position = Vector2(241, 258)

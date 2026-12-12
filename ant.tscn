@@ -1,14 +1,18 @@
 [gd_scene format=3 uid="uid://3f2wwukydfle"]
 
+[ext_resource type="Script" uid="uid://cy8fvgc36lbin" path="res://ant.gd" id="1_5tacl"]
 [ext_resource type="Texture2D" uid="uid://bf3fblg88xdtl" path="res://icon.svg" id="1_oav7h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7vhbf"]
 size = Vector2(64, 64)
 
 [node name="Ant" type="CharacterBody2D" unique_id=23168265]
+script = ExtResource("1_5tacl")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1902048082]
 texture = ExtResource("1_oav7h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1928993400]
 shape = SubResource("RectangleShape2D_7vhbf")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1832701524]
