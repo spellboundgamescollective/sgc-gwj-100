@@ -52,20 +52,24 @@ position = Vector2(1027, 576)
 position = Vector2(-828, 447)
 rotation = -1.5707964
 texture_normal = ExtResource("4_465nc")
+action = "left"
 
 [node name="TouchScreenUp" type="TouchScreenButton" parent="Ant" unique_id=584330889]
 position = Vector2(-689, 184)
 texture_normal = ExtResource("4_465nc")
+action = "up"
 
 [node name="TouchScreenRight" type="TouchScreenButton" parent="Ant" unique_id=1916294341]
 position = Vector2(-393, 294)
 rotation = 1.5707964
 texture_normal = ExtResource("4_465nc")
+action = "right"
 
 [node name="TouchScreenDown" type="TouchScreenButton" parent="Ant" unique_id=502742028]
-position = Vector2(-536, 510)
+position = Vector2(-531, 509)
 rotation = 3.1415927
 texture_normal = ExtResource("4_465nc")
+action = "down"
 
 [node name="Path2D" type="Path2D" parent="." unique_id=94035182]
 curve = SubResource("Curve2D_5vx1a")
@@ -86,4 +90,5 @@ position = Vector2(26.950806, -37.700256)
 shape = SubResource("RectangleShape2D_mt23t")
 
 [connection signal="player_dies" from="Ant" to="." method="_on_ant_player_dies"]
+[connection signal="pressed" from="Ant/TouchScreenLeft" to="Ant" method="_on_touch_screen_left_pressed"]
 [connection signal="body_entered" from="Path2D/PathFollow2D/RegularEnemySpider" to="Ant" method="_on_area_2d_body_entered"]
