@@ -3,10 +3,6 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -800.0
-var coyote_frames:float = 30.0
-var coyote:bool = false
-var last_floor:bool = false
-var jumping:bool = false
 @export var coyote_time:float = 0.5
 @export var jump_buffer_time:float = 0.1
 var _coyote_timer:float = 0.0
