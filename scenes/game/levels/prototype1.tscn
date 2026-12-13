@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://3f2wwukydfle" path="res://ant.tscn" id="1_i1kd0"]
 [ext_resource type="Script" uid="uid://cf5d2w0qkfw44" path="res://scenes/game/levels/prototype_1.gd" id="1_suprd"]
+[ext_resource type="Texture2D" uid="uid://bf3fblg88xdtl" path="res://icon.svg" id="2_c7wle"]
 [ext_resource type="Script" uid="uid://cjueoa2or1k32" path="res://scenes/game/levels/path_follow_2d.gd" id="2_i30ca"]
 [ext_resource type="Texture2D" uid="uid://woipxvp06orv" path="res://assets/arrow_key.png" id="4_465nc"]
 
@@ -24,10 +25,15 @@ size = Vector2(73.90161, 423)
 script = ExtResource("1_suprd")
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=119323110]
+position = Vector2(992, 822)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=481152531]
-position = Vector2(975, 796)
 shape = SubResource("RectangleShape2D_7vhbf")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=1914071418]
+position = Vector2(4.999939, 8.5)
+scale = Vector2(13.906251, 0.8671875)
+texture = ExtResource("2_c7wle")
 
 [node name="Platform" type="StaticBody2D" parent="." unique_id=602490928]
 
