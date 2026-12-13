@@ -2,21 +2,40 @@ extends CharacterBody2D
 
 
 const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+const JUMP_VELOCITY = -800.0
+var coyote_frames:float = 30.0
+var coyote:bool = false
+var last_floor:bool = false
+var jumping:bool = false
+@export var coyote_time:float = 0.1
+@export var jump_buffer_time:float = 0.1
+var _coyote_timer:float = 0.0
+var _jump_buffer_timer:float = 0.0
 
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		velocity += get_gravity() * delta * 3
+		_coyote_timer -= delta
+	else:
+		_coyote_timer = coyote_time
 
-	# Handle jump.
-	if Input.is_action_just_pressed("up") and is_on_floor():
+	if Input.is_action_just_pressed("up"):
+		_jump_buffer_timer = jump_buffer_time
+	else:
+		_jump_buffer_timer -= delta
+
+	if _jump_buffer_timer > 0.0 and _coyote_timer > 0.0:
 		velocity.y = JUMP_VELOCITY
+		_jump_buffer_timer = 0.0
+		_coyote_timer = 0.0
+
+	if Input.is_action_just_released("up") and velocity.y < 0.0:
+		velocity.y *= 0.1
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("left", "right")
+	var direction:float = Input.get_axis("left", "right")
 	if direction:
 		velocity.x = direction * SPEED
 	else:

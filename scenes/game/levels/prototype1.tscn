@@ -5,6 +5,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7vhbf"]
 size = Vector2(1770, 92)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qfy1a"]
+size = Vector2(248, 39.5)
+
 [node name="Prototype1" type="Node2D" unique_id=998696983]
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=119323110]
@@ -13,5 +16,19 @@ size = Vector2(1770, 92)
 position = Vector2(975, 796)
 shape = SubResource("RectangleShape2D_7vhbf")
 
+[node name="Platform" type="StaticBody2D" parent="." unique_id=602490928]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=616274487]
+position = Vector2(514, 500)
+shape = SubResource("RectangleShape2D_qfy1a")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Platform" unique_id=1772676308]
+position = Vector2(794, 588)
+shape = SubResource("RectangleShape2D_qfy1a")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Platform" unique_id=1376743260]
+position = Vector2(1091, 685.75)
+shape = SubResource("RectangleShape2D_qfy1a")
+
 [node name="Ant" parent="." unique_id=23168265 instance=ExtResource("1_i1kd0")]
-position = Vector2(970, 627)
+position = Vector2(626, 186)

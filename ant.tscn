@@ -15,4 +15,7 @@ texture = ExtResource("1_oav7h")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1928993400]
 shape = SubResource("RectangleShape2D_7vhbf")
 
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1832701524]
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=1640485222]
+one_shot = true
+
+[connection signal="timeout" from="CoyoteTimer" to="." method="_on_coyote_timer_timeout"]
