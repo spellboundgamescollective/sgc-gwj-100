@@ -1,3 +1,17 @@
 [gd_scene format=3 uid="uid://dkeqnxu0aek1p"]
 
+[ext_resource type="PackedScene" uid="uid://3f2wwukydfle" path="res://ant.tscn" id="1_i1kd0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7vhbf"]
+size = Vector2(1770, 92)
+
 [node name="Prototype1" type="Node2D" unique_id=998696983]
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=119323110]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=481152531]
+position = Vector2(975, 796)
+shape = SubResource("RectangleShape2D_7vhbf")
+
+[node name="Ant" parent="." unique_id=23168265 instance=ExtResource("1_i1kd0")]
+position = Vector2(970, 627)
