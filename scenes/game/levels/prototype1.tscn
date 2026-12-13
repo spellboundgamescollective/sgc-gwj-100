@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://3f2wwukydfle" path="res://ant.tscn" id="1_i1kd0"]
 [ext_resource type="Script" uid="uid://cf5d2w0qkfw44" path="res://scenes/game/levels/prototype_1.gd" id="1_suprd"]
 [ext_resource type="Script" uid="uid://cjueoa2or1k32" path="res://scenes/game/levels/path_follow_2d.gd" id="2_i30ca"]
+[ext_resource type="Texture2D" uid="uid://woipxvp06orv" path="res://assets/arrow_key.png" id="4_465nc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7vhbf"]
 size = Vector2(1770, 92)
@@ -43,7 +44,28 @@ position = Vector2(1091, 685.75)
 shape = SubResource("RectangleShape2D_qfy1a")
 
 [node name="Ant" parent="." unique_id=23168265 instance=ExtResource("1_i1kd0")]
-position = Vector2(970, 627)
+position = Vector2(1027, 576)
+
+[node name="Camera2D" type="Camera2D" parent="Ant" unique_id=255802807]
+
+[node name="TouchScreenLeft" type="TouchScreenButton" parent="Ant" unique_id=1528068617]
+position = Vector2(-828, 447)
+rotation = -1.5707964
+texture_normal = ExtResource("4_465nc")
+
+[node name="TouchScreenUp" type="TouchScreenButton" parent="Ant" unique_id=584330889]
+position = Vector2(-689, 184)
+texture_normal = ExtResource("4_465nc")
+
+[node name="TouchScreenRight" type="TouchScreenButton" parent="Ant" unique_id=1916294341]
+position = Vector2(-393, 294)
+rotation = 1.5707964
+texture_normal = ExtResource("4_465nc")
+
+[node name="TouchScreenDown" type="TouchScreenButton" parent="Ant" unique_id=502742028]
+position = Vector2(-536, 510)
+rotation = 3.1415927
+texture_normal = ExtResource("4_465nc")
 
 [node name="Path2D" type="Path2D" parent="." unique_id=94035182]
 curve = SubResource("Curve2D_5vx1a")
