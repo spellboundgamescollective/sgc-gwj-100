@@ -1,5 +1,5 @@
+class_name Player
 extends CharacterBody2D
-
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -800.0
@@ -7,11 +7,14 @@ var coyote_frames:float = 30.0
 var coyote:bool = false
 var last_floor:bool = false
 var jumping:bool = false
-@export var coyote_time:float = 0.1
+@export var coyote_time:float = 0.5
 @export var jump_buffer_time:float = 0.1
 var _coyote_timer:float = 0.0
 var _jump_buffer_timer:float = 0.0
 
+signal player_dies
+
+var dead:bool = false
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -42,3 +45,12 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	move_and_slide()
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if (body is Player):
+		dead = true
+		# stop player movement
+		# trigger animation
+		player_dies.emit()
+	pass # Replace with function body.

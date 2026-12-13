@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dkeqnxu0aek1p"]
 
 [ext_resource type="PackedScene" uid="uid://3f2wwukydfle" path="res://ant.tscn" id="1_i1kd0"]
+[ext_resource type="Script" uid="uid://cf5d2w0qkfw44" path="res://scenes/game/levels/prototype_1.gd" id="1_suprd"]
+[ext_resource type="Script" uid="uid://cjueoa2or1k32" path="res://scenes/game/levels/path_follow_2d.gd" id="2_i30ca"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7vhbf"]
 size = Vector2(1770, 92)
@@ -8,7 +10,17 @@ size = Vector2(1770, 92)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qfy1a"]
 size = Vector2(248, 39.5)
 
+[sub_resource type="Curve2D" id="Curve2D_5vx1a"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1766, 563, 0, 0, 0, 0, 187, 563, 0, 0, 0, 0, 1788, 563, 0, 0, 0, 0, 1766, 563)
+}
+point_count = 4
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mt23t"]
+size = Vector2(73.90161, 423)
+
 [node name="Prototype1" type="Node2D" unique_id=998696983]
+script = ExtResource("1_suprd")
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=119323110]
 
@@ -31,4 +43,25 @@ position = Vector2(1091, 685.75)
 shape = SubResource("RectangleShape2D_qfy1a")
 
 [node name="Ant" parent="." unique_id=23168265 instance=ExtResource("1_i1kd0")]
-position = Vector2(626, 186)
+position = Vector2(970, 627)
+
+[node name="Path2D" type="Path2D" parent="." unique_id=94035182]
+curve = SubResource("Curve2D_5vx1a")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=1473952188]
+position = Vector2(1765.74, 563)
+rotation = 3.1415927
+h_offset = -0.26
+rotates = false
+script = ExtResource("2_i30ca")
+
+[node name="RegularEnemySpider" type="Area2D" parent="Path2D/PathFollow2D" unique_id=322009654]
+position = Vector2(22.901611, -18.200317)
+rotation = 3.1415925
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Path2D/PathFollow2D/RegularEnemySpider" unique_id=167591080]
+position = Vector2(26.950806, -37.700256)
+shape = SubResource("RectangleShape2D_mt23t")
+
+[connection signal="player_dies" from="Ant" to="." method="_on_ant_player_dies"]
+[connection signal="body_entered" from="Path2D/PathFollow2D/RegularEnemySpider" to="Ant" method="_on_area_2d_body_entered"]
