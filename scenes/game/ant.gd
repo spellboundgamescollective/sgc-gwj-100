@@ -1,5 +1,5 @@
-class_name Player
 extends CharacterBody2D
+class_name Player
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -800.0
