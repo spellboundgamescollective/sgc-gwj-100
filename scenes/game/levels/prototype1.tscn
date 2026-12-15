@@ -22,11 +22,14 @@ _data = {
 }
 point_count = 4
 
-[node name="Prototype1" type="Node2D" unique_id=998696983]
+[node name="Prototype1" type="Node2D" unique_id=998696983 node_paths=PackedStringArray("allies")]
 script = ExtResource("1_suprd")
+allies = [NodePath("Ally1"), NodePath("Ally2"), NodePath("Ally3"), NodePath("Ally4"), NodePath("Ally5")]
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=119323110]
 position = Vector2(992, 822)
+collision_layer = 9
+collision_mask = 9
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=481152531]
 shape = SubResource("RectangleShape2D_7vhbf")
@@ -37,6 +40,8 @@ scale = Vector2(13.906251, 0.8671875)
 texture = ExtResource("2_c7wle")
 
 [node name="Platform" type="StaticBody2D" parent="." unique_id=602490928]
+collision_layer = 9
+collision_mask = 9
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=616274487]
 position = Vector2(514, 500)
@@ -79,6 +84,7 @@ texture_normal = ExtResource("4_465nc")
 action = "down"
 
 [node name="RegularEnemySpider" type="Area2D" parent="." unique_id=322009654]
+visible = false
 position = Vector2(1742.8384, 581.2003)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RegularEnemySpider" unique_id=167591080]
@@ -86,6 +92,7 @@ position = Vector2(26.950806, -37.700256)
 shape = SubResource("RectangleShape2D_mt23t")
 
 [node name="ProjectileOnePath" type="Path2D" parent="." unique_id=94035182]
+visible = false
 curve = SubResource("Curve2D_5vx1a")
 script = ExtResource("5_staa6")
 
@@ -93,8 +100,30 @@ script = ExtResource("5_staa6")
 wait_time = 0.5
 autostart = true
 
-[node name="Ally" parent="." unique_id=1864430948 instance=ExtResource("6_staa6")]
+[node name="Ally1" parent="." unique_id=1864430948 instance=ExtResource("6_staa6")]
 position = Vector2(1025, 576)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Ally2" parent="." unique_id=1635075426 instance=ExtResource("6_staa6")]
+position = Vector2(1025, 576)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Ally3" parent="." unique_id=911460500 instance=ExtResource("6_staa6")]
+position = Vector2(1025, 576)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Ally4" parent="." unique_id=1181147337 instance=ExtResource("6_staa6")]
+position = Vector2(1025, 576)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Ally5" parent="." unique_id=800801266 instance=ExtResource("6_staa6")]
+position = Vector2(1025, 576)
+collision_layer = 8
+collision_mask = 0
 
 [connection signal="player_dies" from="Ant" to="." method="_on_ant_player_dies"]
 [connection signal="pressed" from="Ant/TouchScreenLeft" to="Ant" method="_on_touch_screen_left_pressed"]
