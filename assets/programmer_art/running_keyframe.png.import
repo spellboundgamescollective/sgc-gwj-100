@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://woipxvp06orv"
-path="res://.godot/imported/arrow_key.png-78b92b92d9256490ac2b8c76dd1f1834.ctex"
+uid="uid://bn7gpj77wxyr6"
+path="res://.godot/imported/running_keyframe.png-ad28f5fe30331557078548c44d04e2ed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/arrow_key.png"
-dest_files=["res://.godot/imported/arrow_key.png-78b92b92d9256490ac2b8c76dd1f1834.ctex"]
+source_file="res://assets/programmer_art/running_keyframe.png"
+dest_files=["res://.godot/imported/running_keyframe.png-ad28f5fe30331557078548c44d04e2ed.ctex"]
 
 [params]
 
