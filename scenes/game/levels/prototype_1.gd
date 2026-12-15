@@ -15,10 +15,7 @@ func _ready() -> void:
 		ts_down.hide()
 		ts_up.hide()
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _physics_process(delta:float) -> void:
 
 
 func _on_ant_player_dies() -> void:

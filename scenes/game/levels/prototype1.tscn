@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bf3fblg88xdtl" path="res://icon.svg" id="2_c7wle"]
 [ext_resource type="Texture2D" uid="uid://woipxvp06orv" path="res://assets/programmer_art/arrow_key.png" id="4_465nc"]
 [ext_resource type="Script" uid="uid://insl6yjgodi7" path="res://scenes/game/levels/projectile_one_path.gd" id="5_staa6"]
+[ext_resource type="PackedScene" uid="uid://cf7r8r6n7hns8" path="res://scenes/ally.tscn" id="6_staa6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7vhbf"]
 size = Vector2(1770, 92)
@@ -91,6 +92,9 @@ script = ExtResource("5_staa6")
 [node name="Timer" type="Timer" parent="ProjectileOnePath" unique_id=699241305]
 wait_time = 0.5
 autostart = true
+
+[node name="Ally" parent="." unique_id=1864430948 instance=ExtResource("6_staa6")]
+position = Vector2(1025, 576)
 
 [connection signal="player_dies" from="Ant" to="." method="_on_ant_player_dies"]
 [connection signal="pressed" from="Ant/TouchScreenLeft" to="Ant" method="_on_touch_screen_left_pressed"]
