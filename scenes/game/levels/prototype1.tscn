@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://c0vi7d02uwbx3" path="res://scenes/game/ant.tscn" id="1_i1kd0"]
 [ext_resource type="Script" uid="uid://cf5d2w0qkfw44" path="res://scenes/game/levels/prototype_1.gd" id="1_suprd"]
 [ext_resource type="Texture2D" uid="uid://bf3fblg88xdtl" path="res://icon.svg" id="2_c7wle"]
-[ext_resource type="Script" uid="uid://cjueoa2or1k32" path="res://scenes/game/levels/path_follow_2d.gd" id="2_i30ca"]
 [ext_resource type="Texture2D" uid="uid://woipxvp06orv" path="res://assets/programmer_art/arrow_key.png" id="4_465nc"]
+[ext_resource type="Script" uid="uid://insl6yjgodi7" path="res://scenes/game/levels/projectile_one_path.gd" id="5_staa6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7vhbf"]
 size = Vector2(1770, 92)
@@ -12,14 +12,14 @@ size = Vector2(1770, 92)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qfy1a"]
 size = Vector2(248, 39.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mt23t"]
+size = Vector2(73.90161, 423)
+
 [sub_resource type="Curve2D" id="Curve2D_5vx1a"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 1766, 563, 0, 0, 0, 0, 187, 563, 0, 0, 0, 0, 1788, 563, 0, 0, 0, 0, 1766, 563)
 }
 point_count = 4
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mt23t"]
-size = Vector2(73.90161, 423)
 
 [node name="Prototype1" type="Node2D" unique_id=998696983]
 script = ExtResource("1_suprd")
@@ -77,24 +77,22 @@ rotation = 3.1415927
 texture_normal = ExtResource("4_465nc")
 action = "down"
 
-[node name="Path2D" type="Path2D" parent="." unique_id=94035182]
-curve = SubResource("Curve2D_5vx1a")
+[node name="RegularEnemySpider" type="Area2D" parent="." unique_id=322009654]
+position = Vector2(1742.8384, 581.2003)
 
-[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=1473952188]
-position = Vector2(1765.74, 563)
-rotation = 3.1415927
-h_offset = -0.26
-rotates = false
-script = ExtResource("2_i30ca")
-
-[node name="RegularEnemySpider" type="Area2D" parent="Path2D/PathFollow2D" unique_id=322009654]
-position = Vector2(22.901611, -18.200317)
-rotation = 3.1415925
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Path2D/PathFollow2D/RegularEnemySpider" unique_id=167591080]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RegularEnemySpider" unique_id=167591080]
 position = Vector2(26.950806, -37.700256)
 shape = SubResource("RectangleShape2D_mt23t")
 
+[node name="ProjectileOnePath" type="Path2D" parent="." unique_id=94035182]
+curve = SubResource("Curve2D_5vx1a")
+script = ExtResource("5_staa6")
+
+[node name="Timer" type="Timer" parent="ProjectileOnePath" unique_id=699241305]
+wait_time = 0.5
+autostart = true
+
 [connection signal="player_dies" from="Ant" to="." method="_on_ant_player_dies"]
 [connection signal="pressed" from="Ant/TouchScreenLeft" to="Ant" method="_on_touch_screen_left_pressed"]
-[connection signal="body_entered" from="Path2D/PathFollow2D/RegularEnemySpider" to="Ant" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="RegularEnemySpider" to="Ant" method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="ProjectileOnePath/Timer" to="ProjectileOnePath" method="_on_timer_timeout"]
