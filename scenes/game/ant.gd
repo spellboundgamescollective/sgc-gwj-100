@@ -19,6 +19,8 @@ var dead:bool = false
 @onready var anim_tree:AnimationTree = $AnimationTree
 @onready var sprite:Sprite2D = $Sprite
 
+@onready var state_machine:AnimationNodeStateMachinePlayback = $AnimationTree.get("parameters/playback")
+
 func _ready() -> void:
 	anim_tree.active = true
 
@@ -57,7 +59,6 @@ func _physics_process(delta: float) -> void:
 		sprite.flip_h = false
 
 	move_and_slide()
-
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if (body is Player):

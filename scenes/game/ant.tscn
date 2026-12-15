@@ -157,7 +157,11 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3u620"]
 advance_mode = 2
-advance_expression = "velocity.y"
+advance_expression = "velocity.y != 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lt158"]
+advance_mode = 2
+advance_expression = "velocity.y == 0"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_m80j2"]
 states/Start/position = Vector2(258, 106)
@@ -165,8 +169,8 @@ states/jumping/node = SubResource("AnimationNodeAnimation_3nrnv")
 states/jumping/position = Vector2(613, -18)
 states/move/node = SubResource("AnimationNodeBlendSpace1D_bsvr1")
 states/move/position = Vector2(593, 100)
-transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_3nrnv"), "move", "jumping", SubResource("AnimationNodeStateMachineTransition_3u620")]
-graph_offset = Vector2(170, -66)
+transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_3nrnv"), "move", "jumping", SubResource("AnimationNodeStateMachineTransition_3u620"), "jumping", "move", SubResource("AnimationNodeStateMachineTransition_lt158")]
+graph_offset = Vector2(22, -86)
 
 [node name="Ant" type="CharacterBody2D" unique_id=23168265]
 script = ExtResource("1_3nrnv")
@@ -182,5 +186,8 @@ libraries/ = SubResource("AnimationLibrary_q4ieg")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1128379635]
 tree_root = SubResource("AnimationNodeStateMachine_m80j2")
+advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
 parameters/move/blend_position = 0.0
+
+[connection signal="animation_player_changed" from="AnimationTree" to="." method="_on_animation_tree_animation_player_changed"]

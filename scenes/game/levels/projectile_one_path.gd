@@ -9,11 +9,9 @@ var projectile:PackedScene = load("res://scenes/game/projectile.tscn")
 func _ready() -> void:
 	pass # Replace with function body.
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
-
 
 # Creates a projectile using the projectile scene, containing a PathFollow2D with the projectile inside
 func spawn_projectile() -> void:
