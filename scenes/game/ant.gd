@@ -1,16 +1,23 @@
-extends CharacterBody2D
 class_name Player
-
-const SPEED = 300.0
-const JUMP_VELOCITY = -800.0
-@export var coyote_time:float = 0.5
-@export var jump_buffer_time:float = 0.1
-var _coyote_timer:float = 0.0
-var _jump_buffer_timer:float = 0.0
+extends CharacterBody2D
 
 signal player_dies
 
+const SPEED = 300.0
+const JUMP_VELOCITY = -800.0
+
+@export var coyote_time:float = 0.5
+@export var jump_buffer_time:float = 0.1
+
+var _coyote_timer:float = 0.0
+var _jump_buffer_timer:float = 0.0
 var dead:bool = false
+
+@onready var anim_tree:AnimationTree = $AnimationTree
+@onready var sprite:Sprite2D = $Sprite
+
+func _ready() -> void:
+	anim_tree.active = true
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -35,10 +42,16 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction:float = Input.get_axis("left", "right")
+	anim_tree.set("parameters/move/blend_position", direction)
 	if direction:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
+	
+	if direction < 0:
+		sprite.flip_h = true
+	else:
+		sprite.flip_h = false
 
 	move_and_slide()
 

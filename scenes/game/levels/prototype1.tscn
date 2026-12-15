@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dkeqnxu0aek1p"]
 
-[ext_resource type="PackedScene" uid="uid://c0vi7d02uwbx3" path="res://ant.tscn" id="1_i1kd0"]
+[ext_resource type="PackedScene" uid="uid://c0vi7d02uwbx3" path="res://scenes/game/ant.tscn" id="1_i1kd0"]
 [ext_resource type="Script" uid="uid://cf5d2w0qkfw44" path="res://scenes/game/levels/prototype_1.gd" id="1_suprd"]
 [ext_resource type="Texture2D" uid="uid://bf3fblg88xdtl" path="res://icon.svg" id="2_c7wle"]
 [ext_resource type="Script" uid="uid://cjueoa2or1k32" path="res://scenes/game/levels/path_follow_2d.gd" id="2_i30ca"]

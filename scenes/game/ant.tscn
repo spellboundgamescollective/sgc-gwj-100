@@ -14,7 +14,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/path = NodePath("Sprite:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -26,7 +26,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/path = NodePath("Sprite:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -42,7 +42,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/path = NodePath("Sprite:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -54,7 +54,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/path = NodePath("Sprite:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -70,7 +70,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/path = NodePath("Sprite:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -82,7 +82,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/path = NodePath("Sprite:texture")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -98,7 +98,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/path = NodePath("Sprite:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -110,7 +110,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/path = NodePath("Sprite:texture")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -127,6 +127,9 @@ _data = {
 &"jumping": SubResource("Animation_lck3i"),
 &"running": SubResource("Animation_5tacl")
 }
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3nrnv"]
+animation = &"jumping"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lolj1"]
 animation = &"idle"
@@ -149,14 +152,26 @@ blend_point_2/node = SubResource("AnimationNodeAnimation_v1j43")
 blend_point_2/pos = -1.0
 blend_point_2/name = &"running 2"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3nrnv"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3u620"]
+advance_mode = 2
+advance_expression = "velocity.y"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_m80j2"]
+states/Start/position = Vector2(258, 106)
+states/jumping/node = SubResource("AnimationNodeAnimation_3nrnv")
+states/jumping/position = Vector2(613, -18)
 states/move/node = SubResource("AnimationNodeBlendSpace1D_bsvr1")
-states/move/position = Vector2(660, 100)
+states/move/position = Vector2(593, 100)
+transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_3nrnv"), "move", "jumping", SubResource("AnimationNodeStateMachineTransition_3u620")]
+graph_offset = Vector2(170, -66)
 
 [node name="Ant" type="CharacterBody2D" unique_id=23168265]
 script = ExtResource("1_3nrnv")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1902048082]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1902048082]
 texture = ExtResource("1_oav7h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1928993400]
