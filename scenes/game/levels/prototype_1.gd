@@ -30,7 +30,7 @@ func _ready() -> void:
 
 func _physics_process(delta:float) -> void:
 	player_buffer.push_front(player.global_position) # Add player global position to buffer
-	if player_buffer.size() > allies.size() * tick_spacing:
+	if player_buffer.size() > allies.size() * tick_spacing and allies.size() > 0:
 		for i:int in range(allies.size()):
 		
 			# Determine where the player was "spacing" seconds ago
@@ -40,7 +40,6 @@ func _physics_process(delta:float) -> void:
 	# First in, first out
 	if player_buffer.size() > BUFFER_MAX_SIZE:
 		player_buffer.pop_back()
-
 		
 func _on_ant_player_dies() -> void:
 	level_lost.emit()

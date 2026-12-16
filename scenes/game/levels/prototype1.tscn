@@ -22,9 +22,11 @@ _data = {
 }
 point_count = 4
 
-[node name="Prototype1" type="Node2D" unique_id=998696983 node_paths=PackedStringArray("allies")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0h7ro"]
+size = Vector2(600, 443.25)
+
+[node name="Prototype1" type="Node2D" unique_id=998696983]
 script = ExtResource("1_suprd")
-allies = [NodePath("Ally1"), NodePath("Ally2"), NodePath("Ally3"), NodePath("Ally4"), NodePath("Ally5")]
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=119323110]
 position = Vector2(992, 822)
@@ -140,7 +142,7 @@ wait_time = 0.5
 autostart = true
 
 [node name="Ally1" parent="." unique_id=1864430948 instance=ExtResource("6_staa6")]
-position = Vector2(997, 380)
+position = Vector2(3240, 709)
 collision_layer = 8
 collision_mask = 0
 
@@ -164,8 +166,21 @@ position = Vector2(997, 380)
 collision_layer = 8
 collision_mask = 0
 
+[node name="Cage" type="Area2D" parent="." unique_id=332259834]
+position = Vector2(3240, 592)
+
+[node name="CageSprite" type="Sprite2D" parent="Cage" unique_id=1208820364]
+modulate = Color(1, 1, 1, 0.27058825)
+scale = Vector2(3.4140632, 2.8144531)
+texture = ExtResource("2_c7wle")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cage" unique_id=1659401584]
+position = Vector2(0, -36.625)
+shape = SubResource("RectangleShape2D_0h7ro")
+metadata/_edit_lock_ = true
+
 [connection signal="player_dies" from="Ant" to="." method="_on_ant_player_dies"]
 [connection signal="pressed" from="Ant/TouchScreenLeft" to="Ant" method="_on_touch_screen_left_pressed"]
 [connection signal="body_entered" from="RegularEnemySpider" to="Ant" method="_on_area_2d_body_entered"]
-[connection signal="ant_player_dies" from="ProjectileOnePath" to="." method="_on_projectile_one_path_ant_player_dies"]
 [connection signal="timeout" from="ProjectileOnePath/Timer" to="ProjectileOnePath" method="_on_timer_timeout"]
