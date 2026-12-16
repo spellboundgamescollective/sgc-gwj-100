@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://cf7r8r6n7hns8"]
+
+[ext_resource type="Script" uid="uid://dky25kuaf7v8u" path="res://scenes/ally.gd" id="1_darf4"]
+[ext_resource type="Texture2D" uid="uid://bf3fblg88xdtl" path="res://icon.svg" id="1_lwk5t"]
+[ext_resource type="Texture2D" uid="uid://ca3dbgvctr7m6" path="res://assets/programmer_art/idle_keyframe.png" id="2_darf4"]
+[ext_resource type="Texture2D" uid="uid://b4k7r1swt6tct" path="res://assets/programmer_art/jumping_keyframe.png" id="3_ouaj8"]
+[ext_resource type="Texture2D" uid="uid://bn7gpj77wxyr6" path="res://assets/programmer_art/running_keyframe.png" id="4_136s5"]
+
+[sub_resource type="Animation" id="Animation_2f0xw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_lwk5t")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_lolj1"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("2_darf4"), ExtResource("2_darf4")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 1, 1), Color(0, 1, 0, 1), Color(1, 0, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_lck3i"]
+resource_name = "jumping"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.5019608, 0, 1), Color(1, 1, 0, 1), Color(1, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("3_ouaj8"), ExtResource("3_ouaj8")]
+}
+
+[sub_resource type="Animation" id="Animation_5tacl"]
+resource_name = "running"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(0, 1, 0, 1), Color(0, 0, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("4_136s5"), ExtResource("4_136s5")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lwx6x"]
+_data = {
+&"RESET": SubResource("Animation_2f0xw"),
+&"idle": SubResource("Animation_lolj1"),
+&"jumping": SubResource("Animation_lck3i"),
+&"running": SubResource("Animation_5tacl")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m80j2"]
+size = Vector2(129, 128)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3nrnv"]
+animation = &"jumping"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lwk5t"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_darf4"]
+animation = &"running"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ouaj8"]
+animation = &"running"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_bsvr1"]
+blend_mode = 1
+blend_point_0/node = SubResource("AnimationNodeAnimation_lwk5t")
+blend_point_0/pos = 0.0
+blend_point_0/name = &"idle"
+blend_point_1/node = SubResource("AnimationNodeAnimation_darf4")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"running"
+blend_point_2/node = SubResource("AnimationNodeAnimation_ouaj8")
+blend_point_2/pos = -1.0
+blend_point_2/name = &"running 2"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3nrnv"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3u620"]
+advance_mode = 2
+advance_expression = "velocity.y != 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lt158"]
+advance_mode = 2
+advance_expression = "velocity.y == 0"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_136s5"]
+states/Start/position = Vector2(258, 106)
+states/jumping/node = SubResource("AnimationNodeAnimation_3nrnv")
+states/jumping/position = Vector2(613, -18)
+states/move/node = SubResource("AnimationNodeBlendSpace1D_bsvr1")
+states/move/position = Vector2(593, 100)
+transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_3nrnv"), "move", "jumping", SubResource("AnimationNodeStateMachineTransition_3u620"), "jumping", "move", SubResource("AnimationNodeStateMachineTransition_lt158")]
+graph_offset = Vector2(22, -86)
+
+[node name="Ally" type="CharacterBody2D" unique_id=1864430948]
+script = ExtResource("1_darf4")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1470175909]
+texture = ExtResource("1_lwk5t")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1688948588]
+libraries/ = SubResource("AnimationLibrary_lwx6x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=448552499]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_m80j2")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1789156969]
+tree_root = SubResource("AnimationNodeStateMachine_136s5")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/move/blend_position = 0.0
