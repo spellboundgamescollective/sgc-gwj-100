@@ -157,11 +157,11 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3u620"]
 advance_mode = 2
-advance_expression = "velocity.y != 0"
+advance_expression = "vel.y != 0"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lt158"]
 advance_mode = 2
-advance_expression = "velocity.y == 0"
+advance_expression = "vel.y == 0"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_136s5"]
 states/Start/position = Vector2(258, 106)
@@ -170,7 +170,7 @@ states/jumping/position = Vector2(613, -18)
 states/move/node = SubResource("AnimationNodeBlendSpace1D_bsvr1")
 states/move/position = Vector2(593, 100)
 transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_3nrnv"), "move", "jumping", SubResource("AnimationNodeStateMachineTransition_3u620"), "jumping", "move", SubResource("AnimationNodeStateMachineTransition_lt158")]
-graph_offset = Vector2(22, -86)
+graph_offset = Vector2(-76, -68)
 
 [node name="Ally" type="CharacterBody2D" unique_id=1864430948]
 script = ExtResource("1_darf4")
