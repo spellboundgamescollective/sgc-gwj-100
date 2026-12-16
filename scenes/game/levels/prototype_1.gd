@@ -6,10 +6,11 @@ const BUFFER_MAX_SIZE = 360 # Buffer will store BUFFER_MAX_SIZE/60 seconds of pl
 const TPS = 60 # Ticks per second in _physics_process()
 
 @export var allies:Array[CharacterBody2D] = []
-@export var spacing:float = 0.5 # How far apart in seconds each ally will be
+@export var spacing:float = 0.3 # How far apart in seconds each ally will be
 @export var ally_speed:float = 300
 
 var player_buffer:Array[Vector2] = []
+var cages:Array[StringName] = ["cage1", "cage2"]
 var tick_spacing:int = roundi(TPS*spacing)
 var counter:int = 0
 var tween:Tween = create_tween() 
@@ -48,3 +49,16 @@ func _on_ant_player_dies() -> void:
 func _on_projectile_one_path_ant_player_dies() -> void:
 	level_lost.emit()
 	pass # Replace with function body.
+
+func _on_cage_1_body_entered(body: Node2D) -> void:
+	if (body is Player and "cage1" in cages):
+		allies.push_back($Ally1)
+		cages.pop_at(cages.find("cage1"))
+		
+	print("Hello")
+
+
+func _on_cage_2_body_entered(body: Node2D) -> void:
+	if (body is Player):
+		allies.push_back($Ally2)
+		

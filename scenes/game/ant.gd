@@ -2,8 +2,8 @@ class_name Player
 extends CharacterBody2D
 
 signal player_dies
-const SPEED = 300.0
-const JUMP_VELOCITY = -800.0
+const SPEED = 500.0
+const JUMP_VELOCITY = -1200
 var coyote_frames:float = 30.0
 var coyote:bool = false
 var last_floor:bool = false
