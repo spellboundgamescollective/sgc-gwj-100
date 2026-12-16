@@ -45,3 +45,7 @@ func _physics_process(delta:float) -> void:
 func _on_ant_player_dies() -> void:
 	level_lost.emit()
 	pass # Replace with function body.
+
+func _on_projectile_one_path_ant_player_dies() -> void:
+	level_lost.emit()
+	pass # Replace with function body.
