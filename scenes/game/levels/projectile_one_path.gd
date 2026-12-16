@@ -3,7 +3,9 @@ extends Path2D
 const MAX_PROJECTILES:int = 5
 
 var num_projectiles:int = 0
-var projectile:PackedScene = load("res://scenes/game/projectile.tscn")
+var projectile:PackedScene = preload("res://scenes/game/projectile.tscn")
+
+signal ant_player_dies
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -15,15 +17,14 @@ func _process(delta: float) -> void:
 
 # Creates a projectile using the projectile scene, containing a PathFollow2D with the projectile inside
 func spawn_projectile() -> void:
-	var instance:PathFollow2D = projectile.instantiate()
+	var instance:Projectile = projectile.instantiate()
 	add_child(instance)
-	pass
+	instance.kill_player.connect(_on_player_kill)
 
 # Kill's the last projectile created, which always lives at entry 1 in the array
 func kill_projectile() -> void:
 	var children:Array[Node] = get_children()
 	children[1].queue_free()
-	pass
 
 # Kills the last projectile if there are 5 projectiles, then always adds a new projectile
 func _on_timer_timeout() -> void:
@@ -32,4 +33,6 @@ func _on_timer_timeout() -> void:
 	else:
 		num_projectiles += 1
 	spawn_projectile()
-	pass # Replace with function body.
+
+func _on_player_kill() -> void:
+	ant_player_dies.emit()
