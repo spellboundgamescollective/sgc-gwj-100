@@ -2,12 +2,14 @@ class_name Player
 extends CharacterBody2D
 
 signal player_dies
+signal attach_ally(ally_number:int)
 const SPEED = 500.0
 const JUMP_VELOCITY = -1200
 var coyote_frames:float = 30.0
 var coyote:bool = false
 var last_floor:bool = false
 var jumping:bool = false
+var in_cage:int = 0
 @export var coyote_time:float = 0.1
 @export var jump_buffer_time:float = 0.1
 
@@ -22,6 +24,11 @@ var dead:bool = false
 
 func _ready() -> void:
 	anim_tree.active = true
+
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("interact"):
+		attach_ally.emit(in_cage)
+		pass # make bug follow
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -66,3 +73,20 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		# trigger animation
 		player_dies.emit()
 	pass # Replace with function body.
+
+
+func _on_cage_body_entered(body: Node2D) -> void:
+	if (body is Player):
+		in_cage = 1
+
+func _on_cage_body_exited(body: Node2D) -> void:
+	if (body is Player):
+		in_cage = 0
+
+func _on_cage_2_body_entered(body: Node2D) -> void:
+	if (body is Player):
+		in_cage = 2
+
+func _on_cage_2_body_exited(body: Node2D) -> void:
+	if (body is Player):
+		in_cage = 0

@@ -68,3 +68,17 @@ func _on_cage_2_body_entered(body: Node2D) -> void:
 	if (body is Player):
 		allies.push_back(ally2)
 		
+
+
+func _on_ant_attach_ally(ally_number: int) -> void:
+	var ally:CharacterBody2D
+	match ally_number:
+		0:
+			return
+		1:
+			ally = ally1
+		2:
+			ally = ally2
+	if !allies.has(ally):
+		allies.push_back(ally)
+	pass # Replace with function body.

@@ -3,6 +3,7 @@ extends Area2D
 
 @onready var label:Label = $Label
 @onready var anim:AnimationPlayer = $AnimationPlayer
+var is_occupied:bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
@@ -10,6 +11,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("interact"):
+		if is_occupied:
+			var child:Sprite2D = get_child(0)
+			child.hide()
 	pass
 
 
@@ -17,8 +22,11 @@ func _on_body_entered(body: Node2D) -> void:
 	if (body is Player):
 		label.show()
 		anim.play("label_show")
+		is_occupied = true
+		pass
 
 func _on_body_exited(body: Node2D) -> void:
 	if (body is Player):
 		label.hide()
 		anim.play("label_hide")
+		is_occupied = false
