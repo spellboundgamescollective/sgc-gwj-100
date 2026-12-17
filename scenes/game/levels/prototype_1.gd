@@ -26,6 +26,8 @@ var tween:Tween = create_tween()
 @onready var ally3:CharacterBody2D = $AllyNodes/Ally3
 @onready var ally4:CharacterBody2D = $AllyNodes/Ally4
 @onready var ally5:CharacterBody2D = $AllyNodes/Ally5
+@onready var enemy1:Node2D = $EnemyNodes/Enemy1
+@onready var enemy2:Node2D = $EnemyNodes/Enemy2
 
 
 # Called when the node enters the scene tree for the first time.
@@ -81,4 +83,20 @@ func _on_ant_attach_ally(ally_number: int) -> void:
 			ally = ally2
 	if !allies.has(ally):
 		allies.push_back(ally)
+	pass # Replace with function body.
+
+
+func _on_ant_kill_enemy(enemy_number: int) -> void:
+	var enemy:Node2D
+	match enemy_number:
+		0:
+			return
+		1:
+			if(allies.size() == 1):
+				enemy = enemy1
+			else:
+				return
+		2:
+			enemy = enemy2
+	enemy.hide()
 	pass # Replace with function body.

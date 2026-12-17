@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 signal player_dies
 signal attach_ally(ally_number:int)
+signal kill_enemy(enemy_number:int)
 const SPEED = 500.0
 const JUMP_VELOCITY = -1200
 var coyote_frames:float = 30.0
@@ -10,6 +11,7 @@ var coyote:bool = false
 var last_floor:bool = false
 var jumping:bool = false
 var in_cage:int = 0
+var can_kill:int = 0
 @export var coyote_time:float = 0.1
 @export var jump_buffer_time:float = 0.1
 
@@ -27,7 +29,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
-		attach_ally.emit(in_cage)
+		if (in_cage != 0):
+			attach_ally.emit(in_cage)
+		if (can_kill != 0):
+			kill_enemy.emit(can_kill)
 		pass # make bug follow
 
 func _physics_process(delta: float) -> void:
@@ -90,3 +95,30 @@ func _on_cage_2_body_entered(body: Node2D) -> void:
 func _on_cage_2_body_exited(body: Node2D) -> void:
 	if (body is Player):
 		in_cage = 0
+
+enum ENEMY_INTERACTIONS {
+	ENTER_DEATH,
+	ENTER_KILL,
+	EXIT_KILL
+}
+
+func _on_enemy_1_enemy_interact(interaction: int) -> void:
+	match interaction:
+		ENEMY_INTERACTIONS.ENTER_DEATH:
+			dead = true
+		ENEMY_INTERACTIONS.ENTER_KILL:
+			can_kill = 1
+		ENEMY_INTERACTIONS.EXIT_KILL:
+			can_kill = 0
+	pass # Replace with function body.
+
+
+func _on_enemy_2_enemy_interact(interaction: int) -> void:
+	match interaction:
+		ENEMY_INTERACTIONS.ENTER_DEATH:
+			dead = true
+		ENEMY_INTERACTIONS.ENTER_KILL:
+			can_kill = 2
+		ENEMY_INTERACTIONS.EXIT_KILL:
+			can_kill = 0
+	pass # Replace with function body.

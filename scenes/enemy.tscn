@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c5ukp7w1y4bb2"]
+
+[ext_resource type="Script" uid="uid://viksumcw2uly" path="res://scenes/enemy.gd" id="1_7p1mj"]
+[ext_resource type="Texture2D" uid="uid://bf3fblg88xdtl" path="res://icon.svg" id="2_md0e3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8tegq"]
+size = Vector2(104.9754, 428.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7p1mj"]
+size = Vector2(169, 430)
+
+[node name="Enemy" type="Node2D" unique_id=1662626525]
+script = ExtResource("1_7p1mj")
+
+[node name="DeathBox" type="Area2D" parent="." unique_id=174228443]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathBox" unique_id=809027760]
+shape = SubResource("RectangleShape2D_8tegq")
+
+[node name="KillBox" type="Area2D" parent="." unique_id=1924794868]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillBox" unique_id=377966419]
+position = Vector2(-32, 0)
+shape = SubResource("RectangleShape2D_7p1mj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=504697986]
+texture = ExtResource("2_md0e3")
+
+[connection signal="body_entered" from="DeathBox" to="." method="_on_death_box_body_entered"]
+[connection signal="body_exited" from="DeathBox" to="." method="_on_death_box_body_exited"]
+[connection signal="body_entered" from="KillBox" to="." method="_on_kill_box_body_entered"]
+[connection signal="body_exited" from="KillBox" to="." method="_on_kill_box_body_exited"]

@@ -3,7 +3,7 @@ extends Path2D
 const MAX_PROJECTILES:int = 5
 
 var num_projectiles:int = 0
-var projectile:PackedScene = preload("res://scenes/game/projectile.tscn")
+var projectile:PackedScene = preload("res://scenes/projectile.tscn")
 
 signal ant_player_dies
 
