@@ -5,12 +5,13 @@ signal level_lost
 const BUFFER_MAX_SIZE = 360 # Buffer will store BUFFER_MAX_SIZE/60 seconds of player position at 60 tps
 const TPS = 60 # Ticks per second in _physics_process()
 
-@export var allies:Array[CharacterBody2D] = []
 @export var spacing:float = 0.3 # How far apart in seconds each ally will be
 @export var ally_speed:float = 300
 
 var player_buffer:Array[Vector2] = []
 var cages:Array[StringName] = ["cage1", "cage2"]
+var allies:Array[CharacterBody2D] = []
+
 var tick_spacing:int = roundi(TPS*spacing)
 var counter:int = 0
 var tween:Tween = create_tween() 
@@ -20,6 +21,12 @@ var tween:Tween = create_tween()
 @onready var ts_down:TouchScreenButton = $Ant/TouchScreenDown
 @onready var ts_up:TouchScreenButton = $Ant/TouchScreenUp
 @onready var player:Player = $Ant
+@onready var ally1:CharacterBody2D = $AllyNodes/Ally1
+@onready var ally2:CharacterBody2D = $AllyNodes/Ally2
+@onready var ally3:CharacterBody2D = $AllyNodes/Ally3
+@onready var ally4:CharacterBody2D = $AllyNodes/Ally4
+@onready var ally5:CharacterBody2D = $AllyNodes/Ally5
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -52,13 +59,12 @@ func _on_projectile_one_path_ant_player_dies() -> void:
 
 func _on_cage_1_body_entered(body: Node2D) -> void:
 	if (body is Player and "cage1" in cages):
-		allies.push_back($Ally1)
+		allies.push_back(ally1)
 		cages.pop_at(cages.find("cage1"))
 		
 	print("Hello")
 
-
 func _on_cage_2_body_entered(body: Node2D) -> void:
 	if (body is Player):
-		allies.push_back($Ally2)
+		allies.push_back(ally2)
 		

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://woipxvp06orv" path="res://assets/programmer_art/arrow_key.png" id="4_465nc"]
 [ext_resource type="Script" uid="uid://insl6yjgodi7" path="res://scenes/game/levels/projectile_one_path.gd" id="5_staa6"]
 [ext_resource type="PackedScene" uid="uid://cf7r8r6n7hns8" path="res://scenes/ally.tscn" id="6_staa6"]
+[ext_resource type="PackedScene" uid="uid://bpslh2vrpibv2" path="res://scenes/cage.tscn" id="7_tcmrl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7vhbf"]
 size = Vector2(1770, 92)
@@ -22,191 +23,219 @@ _data = {
 }
 point_count = 4
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0h7ro"]
-size = Vector2(425, 358)
-
 [node name="Prototype1" type="Node2D" unique_id=998696983]
 script = ExtResource("1_suprd")
 
-[node name="Ground" type="StaticBody2D" parent="." unique_id=119323110]
+[node name="GroundNodes" type="Node2D" parent="." unique_id=119586651]
+
+[node name="Ground" type="StaticBody2D" parent="GroundNodes" unique_id=119323110]
 position = Vector2(992, 822)
 collision_layer = 9
 collision_mask = 9
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=481152531]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundNodes/Ground" unique_id=481152531]
 shape = SubResource("RectangleShape2D_7vhbf")
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=1914071418]
+[node name="Sprite2D" type="Sprite2D" parent="GroundNodes/Ground" unique_id=1914071418]
 position = Vector2(4.999939, 8.5)
 scale = Vector2(13.906251, 0.8671875)
 texture = ExtResource("2_c7wle")
 metadata/_edit_lock_ = true
 
-[node name="Ground2" type="StaticBody2D" parent="." unique_id=1139429125]
+[node name="Ground2" type="StaticBody2D" parent="GroundNodes" unique_id=1139429125]
 position = Vector2(2774, 834)
 collision_layer = 9
 collision_mask = 9
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground2" unique_id=1248927336]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundNodes/Ground2" unique_id=1248927336]
 shape = SubResource("RectangleShape2D_7vhbf")
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Ground2" unique_id=520031874]
+[node name="Sprite2D" type="Sprite2D" parent="GroundNodes/Ground2" unique_id=520031874]
 scale = Vector2(13.906251, 0.8671875)
 texture = ExtResource("2_c7wle")
 metadata/_edit_lock_ = true
 
-[node name="Ground3" type="StaticBody2D" parent="." unique_id=2066712864]
+[node name="Ground3" type="StaticBody2D" parent="GroundNodes" unique_id=2066712864]
 position = Vector2(4550, 836)
 collision_layer = 9
 collision_mask = 9
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground3" unique_id=2055611263]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundNodes/Ground3" unique_id=2055611263]
 shape = SubResource("RectangleShape2D_7vhbf")
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Ground3" unique_id=1243708010]
+[node name="Sprite2D" type="Sprite2D" parent="GroundNodes/Ground3" unique_id=1243708010]
 scale = Vector2(13.906251, 0.8671875)
 texture = ExtResource("2_c7wle")
 metadata/_edit_lock_ = true
 
-[node name="Ground4" type="StaticBody2D" parent="." unique_id=871494097]
+[node name="Ground4" type="StaticBody2D" parent="GroundNodes" unique_id=871494097]
 position = Vector2(4381, 124)
 collision_layer = 9
 collision_mask = 9
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground4" unique_id=1814830540]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundNodes/Ground4" unique_id=1814830540]
 shape = SubResource("RectangleShape2D_7vhbf")
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Ground4" unique_id=890272381]
+[node name="Sprite2D" type="Sprite2D" parent="GroundNodes/Ground4" unique_id=890272381]
 scale = Vector2(13.906251, 0.8671875)
 texture = ExtResource("2_c7wle")
 metadata/_edit_lock_ = true
 
-[node name="Platform" type="StaticBody2D" parent="." unique_id=602490928]
+[node name="PlatformNodes" type="Node2D" parent="." unique_id=595588349]
+
+[node name="Platform" type="StaticBody2D" parent="PlatformNodes" unique_id=602490928]
 collision_layer = 9
 collision_mask = 9
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=616274487]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformNodes/Platform" unique_id=616274487]
 position = Vector2(1028, 592)
 shape = SubResource("RectangleShape2D_qfy1a")
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Platform" unique_id=2005479314]
+[node name="Sprite2D" type="Sprite2D" parent="PlatformNodes/Platform" unique_id=2005479314]
 position = Vector2(1029, 593)
 scale = Vector2(1.9375001, 0.33593747)
 texture = ExtResource("2_c7wle")
 metadata/_edit_lock_ = true
 
-[node name="Platform2" type="StaticBody2D" parent="." unique_id=682404450]
+[node name="Platform2" type="StaticBody2D" parent="PlatformNodes" unique_id=682404450]
 position = Vector2(732, 670)
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Platform2" unique_id=1772676308]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="PlatformNodes/Platform2" unique_id=1772676308]
 shape = SubResource("RectangleShape2D_qfy1a")
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D2" type="Sprite2D" parent="Platform2" unique_id=796287219]
+[node name="Sprite2D2" type="Sprite2D" parent="PlatformNodes/Platform2" unique_id=796287219]
 scale = Vector2(1.9375001, 0.33593747)
 texture = ExtResource("2_c7wle")
 metadata/_edit_lock_ = true
 
-[node name="Platform3" type="StaticBody2D" parent="." unique_id=1925628808]
+[node name="Platform3" type="StaticBody2D" parent="PlatformNodes" unique_id=1925628808]
 position = Vector2(1293, 683)
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Platform3" unique_id=1376743260]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="PlatformNodes/Platform3" unique_id=1376743260]
 shape = SubResource("RectangleShape2D_qfy1a")
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D3" type="Sprite2D" parent="Platform3" unique_id=1235771595]
+[node name="Sprite2D3" type="Sprite2D" parent="PlatformNodes/Platform3" unique_id=1235771595]
 scale = Vector2(1.9375001, 0.33593747)
 texture = ExtResource("2_c7wle")
 metadata/_edit_lock_ = true
 
-[node name="Platform4" type="StaticBody2D" parent="." unique_id=1403582677]
+[node name="Platform4" type="StaticBody2D" parent="PlatformNodes" unique_id=1403582677]
 position = Vector2(3633, 599)
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Platform4" unique_id=363309047]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="PlatformNodes/Platform4" unique_id=363309047]
 shape = SubResource("RectangleShape2D_qfy1a")
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D3" type="Sprite2D" parent="Platform4" unique_id=1531318151]
+[node name="Sprite2D3" type="Sprite2D" parent="PlatformNodes/Platform4" unique_id=1531318151]
 scale = Vector2(1.9375001, 0.33593747)
 texture = ExtResource("2_c7wle")
 metadata/_edit_lock_ = true
 
-[node name="Platform5" type="StaticBody2D" parent="." unique_id=141101004]
+[node name="Platform5" type="StaticBody2D" parent="PlatformNodes" unique_id=141101004]
 position = Vector2(3928, 464)
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Platform5" unique_id=1377685810]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="PlatformNodes/Platform5" unique_id=1377685810]
 shape = SubResource("RectangleShape2D_qfy1a")
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D3" type="Sprite2D" parent="Platform5" unique_id=769370125]
+[node name="Sprite2D3" type="Sprite2D" parent="PlatformNodes/Platform5" unique_id=769370125]
 scale = Vector2(1.9375001, 0.33593747)
 texture = ExtResource("2_c7wle")
 metadata/_edit_lock_ = true
 
-[node name="Platform6" type="StaticBody2D" parent="." unique_id=1070069413]
+[node name="Platform6" type="StaticBody2D" parent="PlatformNodes" unique_id=1070069413]
 position = Vector2(4278, 424)
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Platform6" unique_id=111931522]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="PlatformNodes/Platform6" unique_id=111931522]
 shape = SubResource("RectangleShape2D_qfy1a")
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D3" type="Sprite2D" parent="Platform6" unique_id=1235160557]
+[node name="Sprite2D3" type="Sprite2D" parent="PlatformNodes/Platform6" unique_id=1235160557]
 scale = Vector2(1.9375001, 0.33593747)
 texture = ExtResource("2_c7wle")
 metadata/_edit_lock_ = true
 
-[node name="Platform7" type="StaticBody2D" parent="." unique_id=213388989]
+[node name="Platform7" type="StaticBody2D" parent="PlatformNodes" unique_id=213388989]
 position = Vector2(4639, 421)
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Platform7" unique_id=739176527]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="PlatformNodes/Platform7" unique_id=739176527]
 shape = SubResource("RectangleShape2D_qfy1a")
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D3" type="Sprite2D" parent="Platform7" unique_id=785874023]
+[node name="Sprite2D3" type="Sprite2D" parent="PlatformNodes/Platform7" unique_id=785874023]
 scale = Vector2(1.9375001, 0.33593747)
 texture = ExtResource("2_c7wle")
 metadata/_edit_lock_ = true
 
-[node name="Platform8" type="StaticBody2D" parent="." unique_id=835215464]
+[node name="Platform8" type="StaticBody2D" parent="PlatformNodes" unique_id=835215464]
 position = Vector2(4996, 424)
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Platform8" unique_id=998586252]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="PlatformNodes/Platform8" unique_id=998586252]
 shape = SubResource("RectangleShape2D_qfy1a")
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D3" type="Sprite2D" parent="Platform8" unique_id=1085474716]
+[node name="Sprite2D3" type="Sprite2D" parent="PlatformNodes/Platform8" unique_id=1085474716]
 scale = Vector2(1.9375001, 0.33593747)
 texture = ExtResource("2_c7wle")
 metadata/_edit_lock_ = true
 
-[node name="Platform9" type="StaticBody2D" parent="." unique_id=88564239]
+[node name="Platform9" type="StaticBody2D" parent="PlatformNodes" unique_id=88564239]
 position = Vector2(5374, 345)
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Platform9" unique_id=1719329914]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="PlatformNodes/Platform9" unique_id=1719329914]
 shape = SubResource("RectangleShape2D_qfy1a")
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D3" type="Sprite2D" parent="Platform9" unique_id=1119999355]
+[node name="Sprite2D3" type="Sprite2D" parent="PlatformNodes/Platform9" unique_id=1119999355]
 scale = Vector2(1.9375001, 0.33593747)
 texture = ExtResource("2_c7wle")
 metadata/_edit_lock_ = true
 
-[node name="Platform10" type="StaticBody2D" parent="." unique_id=612792955]
+[node name="Platform10" type="StaticBody2D" parent="PlatformNodes" unique_id=612792955]
 position = Vector2(5669, 200)
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Platform10" unique_id=1571385515]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="PlatformNodes/Platform10" unique_id=1571385515]
 shape = SubResource("RectangleShape2D_qfy1a")
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D3" type="Sprite2D" parent="Platform10" unique_id=46944188]
+[node name="Sprite2D3" type="Sprite2D" parent="PlatformNodes/Platform10" unique_id=46944188]
 scale = Vector2(1.9375001, 0.33593747)
 texture = ExtResource("2_c7wle")
 metadata/_edit_lock_ = true
+
+[node name="AllyNodes" type="Node2D" parent="." unique_id=788241872]
+
+[node name="Ally1" parent="AllyNodes" unique_id=1864430948 instance=ExtResource("6_staa6")]
+position = Vector2(3240, 709)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Ally2" parent="AllyNodes" unique_id=1635075426 instance=ExtResource("6_staa6")]
+position = Vector2(3728, -7)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Ally3" parent="AllyNodes" unique_id=911460500 instance=ExtResource("6_staa6")]
+position = Vector2(1258, 261)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Ally4" parent="AllyNodes" unique_id=1181147337 instance=ExtResource("6_staa6")]
+position = Vector2(1015, 181)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Ally5" parent="AllyNodes" unique_id=800801266 instance=ExtResource("6_staa6")]
+position = Vector2(1584, 257)
+collision_layer = 8
+collision_mask = 0
 
 [node name="Ant" parent="." unique_id=23168265 instance=ExtResource("1_i1kd0")]
 z_index = 1
@@ -253,63 +282,13 @@ script = ExtResource("5_staa6")
 wait_time = 0.5
 autostart = true
 
-[node name="Ally1" parent="." unique_id=1864430948 instance=ExtResource("6_staa6")]
-position = Vector2(3240, 709)
-collision_layer = 8
-collision_mask = 0
+[node name="Cage" parent="." unique_id=937713826 instance=ExtResource("7_tcmrl")]
+position = Vector2(3230, 556)
 
-[node name="Ally2" parent="." unique_id=1635075426 instance=ExtResource("6_staa6")]
-position = Vector2(3728, -7)
-collision_layer = 8
-collision_mask = 0
-
-[node name="Ally3" parent="." unique_id=911460500 instance=ExtResource("6_staa6")]
-position = Vector2(1258, 261)
-collision_layer = 8
-collision_mask = 0
-
-[node name="Ally4" parent="." unique_id=1181147337 instance=ExtResource("6_staa6")]
-position = Vector2(1015, 181)
-collision_layer = 8
-collision_mask = 0
-
-[node name="Ally5" parent="." unique_id=800801266 instance=ExtResource("6_staa6")]
-position = Vector2(1584, 257)
-collision_layer = 8
-collision_mask = 0
-
-[node name="Cage1" type="Area2D" parent="." unique_id=332259834]
-position = Vector2(3240, 592)
-
-[node name="CageSprite" type="Sprite2D" parent="Cage1" unique_id=1208820364]
-modulate = Color(1, 1, 1, 0.27058825)
-scale = Vector2(3.4140632, 2.8144531)
-texture = ExtResource("2_c7wle")
-metadata/_edit_lock_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Cage1" unique_id=1659401584]
-position = Vector2(0, 8)
-shape = SubResource("RectangleShape2D_0h7ro")
-metadata/_edit_lock_ = true
-
-[node name="Cage2" type="Area2D" parent="." unique_id=212053932]
-position = Vector2(3760, -123)
-
-[node name="CageSprite" type="Sprite2D" parent="Cage2" unique_id=918131656]
-modulate = Color(1, 1, 1, 0.27058825)
-scale = Vector2(3.4140632, 2.8144531)
-texture = ExtResource("2_c7wle")
-metadata/_edit_lock_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Cage2" unique_id=1569490805]
-position = Vector2(0, 8)
-shape = SubResource("RectangleShape2D_0h7ro")
-metadata/_edit_lock_ = true
+[node name="Cage2" parent="." unique_id=916366028 instance=ExtResource("7_tcmrl")]
+position = Vector2(3719, -140)
 
 [connection signal="player_dies" from="Ant" to="." method="_on_ant_player_dies"]
 [connection signal="pressed" from="Ant/TouchScreenLeft" to="Ant" method="_on_touch_screen_left_pressed"]
 [connection signal="body_entered" from="RegularEnemySpider" to="Ant" method="_on_area_2d_body_entered"]
 [connection signal="timeout" from="ProjectileOnePath/Timer" to="ProjectileOnePath" method="_on_timer_timeout"]
-[connection signal="body_entered" from="Cage1" to="." method="_on_cage_1_body_entered"]
-[connection signal="body_entered" from="Cage1" to="." method="_on_cage_body_entered"]
-[connection signal="body_entered" from="Cage2" to="." method="_on_cage_2_body_entered"]
