@@ -2,16 +2,18 @@
 ## Collaborators
 
 ### Role
-Person 1  
-Person 2  
-[Person w/ Link]()  
+Ramble - Programming & Godot Animations
+[Lux Jean - Art](https://chromaticlux.square.site)
+[John Larson - Music & Audio](url=https://www.emanon.studio)
+Solar-Punkster - Game Design & Level Design
+Sam Breuer - Programming & Audio
 
-## Sourced
-### Asset Type
-#### Use Case
-Author: [Name]()  
-Source: [Domain : webpage.html]()  
-License: [License]()
+
+## Sources
+### Mobile UI Buttons
+Author: [EverCrazy](https://opengameart.org/users/evercrazy)
+Source: [Link](https://opengameart.org/content/onscreen-controls-evercrazy)  
+License: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 
 #### Godot Engine Logo
 Author: Andrea Calabró  

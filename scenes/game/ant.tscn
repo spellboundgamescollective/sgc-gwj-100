@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://bnkiyuumvoe7u" path="res://assets/animations/main_character_running/main_character_running.png" id="2_svjo8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_btlx8"]
-atlas = ExtResource("2_btlx8")
 region = Rect2(220, 1, 85, 155)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7vhbf"]
@@ -184,7 +183,6 @@ shape = SubResource("RectangleShape2D_7vhbf")
 libraries/ = SubResource("AnimationLibrary_q4ieg")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1128379635]
-active = false
 tree_root = SubResource("AnimationNodeStateMachine_m80j2")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
