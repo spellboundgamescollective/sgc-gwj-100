@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bpslh2vrpibv2" path="res://scenes/cage.tscn" id="7_tcmrl"]
 [ext_resource type="PackedScene" uid="uid://c5ukp7w1y4bb2" path="res://scenes/enemy.tscn" id="8_t62hh"]
 [ext_resource type="Script" uid="uid://insl6yjgodi7" path="res://scenes/projectile_path.gd" id="8_uae8j"]
-[ext_resource type="Texture2D" uid="uid://cml7qaqjqrqjx" path="res://assets/platforms.png" id="9_uae8j"]
+[ext_resource type="Texture2D" uid="uid://cml7qaqjqrqjx" path="res://assets/tiles/platforms.png" id="9_uae8j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7vhbf"]
 size = Vector2(1770, 92)
