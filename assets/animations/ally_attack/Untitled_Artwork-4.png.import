@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgmb6eu4lpgm7"
-path="res://.godot/imported/Untitled_Artwork-4.png-f6272b54d9502a16a626997221a551e3.ctex"
+uid="uid://dyo72neteh4d3"
+path="res://.godot/imported/Untitled_Artwork-4.png-44c0460f1a243f80610d7b4b15ea08e6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animations/ally_attack/worker ant pickaxe/Untitled_Artwork-4.png"
-dest_files=["res://.godot/imported/Untitled_Artwork-4.png-f6272b54d9502a16a626997221a551e3.ctex"]
+source_file="res://assets/animations/ally_attack/Untitled_Artwork-4.png"
+dest_files=["res://.godot/imported/Untitled_Artwork-4.png-44c0460f1a243f80610d7b4b15ea08e6.ctex"]
 
 [params]
 

@@ -1,0 +1,73 @@
+{
+	"textures": [
+		{
+			"image": "main_character_jump.png",
+			"size": {
+				"w": 92,
+				"h": 456
+			},
+			"sprites": [
+				{
+					"filename": "Untitled_Artwork-1.png",
+					"region": {
+						"x": 1,
+						"y": 1,
+						"w": 87,
+						"h": 149
+					},
+					"margin": {
+						"x": 57,
+						"y": 38,
+						"w": 123,
+						"h": 73
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-2.png",
+					"region": {
+						"x": 1,
+						"y": 152,
+						"w": 87,
+						"h": 149
+					},
+					"margin": {
+						"x": 57,
+						"y": 38,
+						"w": 123,
+						"h": 73
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-3.png",
+					"region": {
+						"x": 1,
+						"y": 303,
+						"w": 87,
+						"h": 149
+					},
+					"margin": {
+						"x": 55,
+						"y": 48,
+						"w": 123,
+						"h": 73
+					}
+				}
+			]
+		}
+	],
+	"animations": [
+		{
+			"name": "Untitled_Artwork",
+			"frames": [
+				"Untitled_Artwork-1.png",
+				"Untitled_Artwork-2.png",
+				"Untitled_Artwork-3.png"
+			]
+		}
+	],
+	"meta": {
+		"app": "https://www.codeandweb.com/texturepacker",
+		"version": "1.1",
+		"smartupdate": "$TexturePacker:SmartUpdate:69e3724fb52ae6d2594b72d48ca3f828:930127d7426bd5779349a5902b8c4c4c:5bc6db951c3693bb75867ec1550efb4c$"
+	}
+}

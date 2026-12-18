@@ -2,14 +2,54 @@
 
 [ext_resource type="Script" uid="uid://dky25kuaf7v8u" path="res://scenes/ally.gd" id="1_darf4"]
 [ext_resource type="Texture2D" uid="uid://dsoh5ovij7um0" path="res://assets/animations/ally_running/ally_running.png" id="2_p4fys"]
-[ext_resource type="Texture2D" path="res://assets/animations/ally_attack/ally_attack.png" id="3_xx1w2"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_n5q5p"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwk5t"]
 atlas = ExtResource("2_p4fys")
-region = Rect2(3, 2, 106, 138)
+region = Rect2(2, 2, 85, 147)
 
 [sub_resource type="Animation" id="Animation_2f0xw"]
 length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("Sprite:texture:atlas")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [ExtResource("2_p4fys")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath("Sprite:texture:region")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(3, 2, 106, 138)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_lwk5t"]
+resource_name = "attack"
+length = 0.3
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -17,38 +57,34 @@ tracks/0/path = NodePath("Sprite:texture:region")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.099999994, 0.13333334, 0.16666669, 0.19999999, 0.23333335, 0.26666668, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [Rect2(3, 2, 106, 138)]
+"values": [Rect2(2, 2, 85, 147), Rect2(92, 2, 83, 145), Rect2(180, 2, 83, 145), Rect2(268, 2, 83, 145), Rect2(356, 2, 83, 145), Rect2(445, 2, 86, 145), Rect2(537, 2, 98, 145), Rect2(641, 2, 106, 145), Rect2(753, 2, 116, 145), Rect2(874, 2, 113, 145)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite:texture:atlas")
+tracks/1/path = NodePath("Sprite:texture:atlas:load_path")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("2_p4fys")]
+"values": ["res://.godot/imported/ally_attack.png-e78f8e6f28306b1a36801db967bc093c.ctex"]
 }
-
-[sub_resource type="Animation" id="Animation_lwk5t"]
-resource_name = "attack"
-step = 0.083333336
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite:texture:atlas")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [ExtResource("3_xx1w2")]
+"values": [Vector2(0, 0), Vector2(-1, -1), Vector2(-2.5, -1), Vector2(-8.5, -1), Vector2(-12.5, -1), Vector2(-17.5, -1), Vector2(-16, -1)]
 }
 
 [sub_resource type="Animation" id="Animation_lolj1"]
@@ -67,26 +103,26 @@ step = 0.083333336
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite:texture:region")
+tracks/0/path = NodePath("Sprite:texture:atlas")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.41666666, 0.5, 0.5833333),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [Rect2(3, 2, 106, 138), Rect2(113, 2, 108, 136), Rect2(225, 2, 85, 155), Rect2(315, 2, 85, 152), Rect2(406, 2, 104, 134), Rect2(515, 2, 109, 134), Rect2(629, 2, 84, 154), Rect2(718, 2, 84, 151)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite:texture:atlas")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [ExtResource("2_p4fys")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:texture:region")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.41666666, 0.5, 0.5833333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(3, 2, 106, 138), Rect2(113, 2, 108, 136), Rect2(225, 2, 85, 155), Rect2(315, 2, 85, 152), Rect2(406, 2, 104, 134), Rect2(515, 2, 109, 134), Rect2(629, 2, 84, 154), Rect2(718, 2, 84, 151)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_lwx6x"]
@@ -149,7 +185,7 @@ size = Vector2(129, 141)
 script = ExtResource("1_darf4")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1131469200]
-texture = SubResource("AtlasTexture_n5q5p")
+texture = SubResource("AtlasTexture_lwk5t")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1688948588]
 libraries/ = SubResource("AnimationLibrary_lwx6x")
@@ -162,5 +198,8 @@ anim_player = NodePath("../AnimationPlayer")
 parameters/move/blend_position = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=448552499]
-position = Vector2(0.5, 6.5)
+position = Vector2(-1, 6)
 shape = SubResource("RectangleShape2D_m80j2")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=593102109]
+position = Vector2(2, 71)

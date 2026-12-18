@@ -11,6 +11,5 @@ var vel:Vector2
 
 func _physics_process(delta: float) -> void: 
 	vel = (global_position - prev_position)/delta
-	print(vel)
 	anim_tree.set("parameters/move/blend_position", sign(vel.x))
 	prev_position = global_position
