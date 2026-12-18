@@ -29,7 +29,7 @@ level_loading_screen = NodePath("../LevelLoadingScreen")
 [node name="LevelManager" type="Node" parent="." unique_id=1350972375 node_paths=PackedStringArray("level_loader", "scene_lister")]
 script = ExtResource("4_5jirj")
 level_loader = NodePath("../LevelLoader")
-starting_level_path = "uid://dkeqnxu0aek1p"
+starting_level_path = "uid://4gu4aaevtiew"
 scene_lister = NodePath("SceneLister")
 game_won_scene = ExtResource("5_vaxfo")
 level_lost_scene = ExtResource("6_ftsea")

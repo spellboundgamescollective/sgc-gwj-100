@@ -5,13 +5,13 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lwk5t"]
 atlas = ExtResource("2_p4fys")
-region = Rect2(225, 2, 85, 155)
+region = Rect2(3, 2, 106, 138)
 
 [sub_resource type="Animation" id="Animation_2f0xw"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
-tracks/0/enabled = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("Sprite:texture:atlas")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
@@ -23,7 +23,7 @@ tracks/0/keys = {
 }
 tracks/1/type = "value"
 tracks/1/imported = false
-tracks/1/enabled = false
+tracks/1/enabled = true
 tracks/1/path = NodePath("Sprite:texture:region")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
