@@ -5,7 +5,7 @@ signal player_dies
 signal attach_ally(ally_number:int)
 signal kill_enemy(enemy_number:int)
 const SPEED = 500.0
-const JUMP_VELOCITY = -1200
+const JUMP_VELOCITY = -1250
 var coyote_frames:float = 30.0
 var coyote:bool = false
 var last_floor:bool = false

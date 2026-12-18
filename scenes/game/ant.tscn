@@ -242,7 +242,4 @@ advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
 parameters/move/blend_position = 0.0
 
-[node name="Marker2D" type="Marker2D" parent="." unique_id=504419865]
-position = Vector2(-7, 71)
-
 [connection signal="animation_player_changed" from="AnimationTree" to="." method="_on_animation_tree_animation_player_changed"]
