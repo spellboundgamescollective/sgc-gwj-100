@@ -8,7 +8,7 @@
 region = Rect2(220, 1, 85, 155)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7vhbf"]
-size = Vector2(125, 142.5)
+size = Vector2(80, 112)
 
 [sub_resource type="Animation" id="Animation_2f0xw"]
 length = 0.001
@@ -176,7 +176,7 @@ script = ExtResource("1_3nrnv")
 texture = SubResource("AtlasTexture_btlx8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1928993400]
-position = Vector2(-4, 6.75)
+position = Vector2(0, 16)
 shape = SubResource("RectangleShape2D_7vhbf")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1408327888]
@@ -187,8 +187,5 @@ tree_root = SubResource("AnimationNodeStateMachine_m80j2")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
 parameters/move/blend_position = 0.0
-
-[node name="Marker2D" type="Marker2D" parent="." unique_id=504419865]
-position = Vector2(-7, 71)
 
 [connection signal="animation_player_changed" from="AnimationTree" to="." method="_on_animation_tree_animation_player_changed"]
