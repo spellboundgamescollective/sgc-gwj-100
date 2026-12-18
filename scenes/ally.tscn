@@ -5,7 +5,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lwk5t"]
 atlas = ExtResource("2_p4fys")
-region = Rect2(2, 2, 85, 147)
+region = Rect2(225, 2, 85, 155)
 
 [sub_resource type="Animation" id="Animation_2f0xw"]
 length = 0.001
@@ -191,7 +191,6 @@ texture = SubResource("AtlasTexture_lwk5t")
 libraries/ = SubResource("AnimationLibrary_lwx6x")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1789156969]
-active = false
 tree_root = SubResource("AnimationNodeStateMachine_136s5")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")

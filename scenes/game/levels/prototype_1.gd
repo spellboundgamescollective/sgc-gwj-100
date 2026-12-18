@@ -14,7 +14,6 @@ var allies:Array[CharacterBody2D] = []
 
 var tick_spacing:int = roundi(TPS*spacing)
 var counter:int = 0
-var tween:Tween = create_tween() 
 
 @onready var ts_left:TouchScreenButton = $Ant/TouchScreenLeft
 @onready var ts_right:TouchScreenButton = $Ant/TouchScreenRight
@@ -64,7 +63,6 @@ func _on_cage_1_body_entered(body: Node2D) -> void:
 		allies.push_back(ally1)
 		cages.pop_at(cages.find("cage1"))
 		
-	print("Hello")
 
 func _on_cage_2_body_entered(body: Node2D) -> void:
 	if (body is Player):
