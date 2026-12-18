@@ -3,15 +3,15 @@
 		{
 			"image": "main_character_running.png",
 			"size": {
-				"w": 804,
+				"w": 788,
 				"h": 160
 			},
 			"sprites": [
 				{
 					"filename": "Untitled_Artwork-1.png",
 					"region": {
-						"x": 358,
-						"y": 1,
+						"x": 0,
+						"y": 0,
 						"w": 109,
 						"h": 140
 					},
@@ -25,8 +25,8 @@
 				{
 					"filename": "Untitled_Artwork-2.png",
 					"region": {
-						"x": 469,
-						"y": 1,
+						"x": 109,
+						"y": 0,
 						"w": 110,
 						"h": 139
 					},
@@ -40,8 +40,8 @@
 				{
 					"filename": "Untitled_Artwork-3.png",
 					"region": {
-						"x": 1,
-						"y": 1,
+						"x": 219,
+						"y": 0,
 						"w": 88,
 						"h": 158
 					},
@@ -55,8 +55,8 @@
 				{
 					"filename": "Untitled_Artwork-4.png",
 					"region": {
-						"x": 180,
-						"y": 1,
+						"x": 307,
+						"y": 0,
 						"w": 88,
 						"h": 155
 					},
@@ -70,8 +70,8 @@
 				{
 					"filename": "Untitled_Artwork-5.png",
 					"region": {
-						"x": 695,
-						"y": 1,
+						"x": 395,
+						"y": 0,
 						"w": 108,
 						"h": 137
 					},
@@ -85,8 +85,8 @@
 				{
 					"filename": "Untitled_Artwork-6.png",
 					"region": {
-						"x": 581,
-						"y": 1,
+						"x": 503,
+						"y": 0,
 						"w": 112,
 						"h": 137
 					},
@@ -100,8 +100,8 @@
 				{
 					"filename": "Untitled_Artwork-7.png",
 					"region": {
-						"x": 91,
-						"y": 1,
+						"x": 615,
+						"y": 0,
 						"w": 87,
 						"h": 157
 					},
@@ -115,8 +115,8 @@
 				{
 					"filename": "Untitled_Artwork-8.png",
 					"region": {
-						"x": 270,
-						"y": 1,
+						"x": 702,
+						"y": 0,
 						"w": 86,
 						"h": 153
 					},
@@ -148,6 +148,6 @@
 	"meta": {
 		"app": "https://www.codeandweb.com/texturepacker",
 		"version": "1.1",
-		"smartupdate": "$TexturePacker:SmartUpdate:f30de6fb381a46cf7158a7c411c6d5a4:b0d9fffe4c34b8d9fe49e1d61bbb5b45:07d59928a3589f521379dc09a0e26fff$"
+		"smartupdate": "$TexturePacker:SmartUpdate:8fdb9b2dd4e700a1231a91a004f5e4bd:b0d9fffe4c34b8d9fe49e1d61bbb5b45:07d59928a3589f521379dc09a0e26fff$"
 	}
 }
