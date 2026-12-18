@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://c0vi7d02uwbx3"]
 
 [ext_resource type="Script" uid="uid://2pd8kin8xcre" path="res://scenes/game/ant.gd" id="1_3nrnv"]
-[ext_resource type="Texture2D" uid="uid://bf3fblg88xdtl" path="res://icon.svg" id="1_oav7h"]
-[ext_resource type="Texture2D" uid="uid://b4k7r1swt6tct" path="res://assets/programmer_art/jumping_keyframe.png" id="3_2f0xw"]
-[ext_resource type="Texture2D" uid="uid://ca3dbgvctr7m6" path="res://assets/programmer_art/idle_keyframe.png" id="3_lolj1"]
-[ext_resource type="Texture2D" uid="uid://bn7gpj77wxyr6" path="res://assets/programmer_art/running_keyframe.png" id="3_q4ieg"]
+[ext_resource type="Texture2D" uid="uid://bnkiyuumvoe7u" path="res://assets/animations/main_character_running/main_character_running.png" id="2_svjo8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btlx8"]
+atlas = ExtResource("2_svjo8")
+region = Rect2(92, 2, 84, 154)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7vhbf"]
 size = Vector2(125, 127)
@@ -14,110 +15,40 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite:texture")
+tracks/0/path = NodePath("Sprite:texture:region")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("1_oav7h")]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 1)]
+"values": [Rect2(92, 2, 84, 154)]
 }
 
 [sub_resource type="Animation" id="Animation_lolj1"]
 resource_name = "idle"
 loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [ExtResource("3_lolj1"), ExtResource("3_lolj1")]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(0, 0, 1, 1), Color(0, 1, 0, 1), Color(1, 0, 1, 1)]
-}
 
 [sub_resource type="Animation" id="Animation_lck3i"]
 resource_name = "jumping"
 loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(1, 0.5019608, 0, 1), Color(1, 1, 0, 1), Color(1, 0, 0, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite:texture")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [ExtResource("3_2f0xw"), ExtResource("3_2f0xw")]
-}
 
 [sub_resource type="Animation" id="Animation_5tacl"]
 resource_name = "running"
+length = 0.5833333
 loop_mode = 1
+step = 0.083333336
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite:modulate")
+tracks/0/path = NodePath("Sprite:texture:region")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(1, 0, 0, 1), Color(0, 1, 0, 1), Color(0, 0, 1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite:texture")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667, 0.5, 0.5833333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [ExtResource("3_q4ieg"), ExtResource("3_q4ieg")]
+"values": [Rect2(360, 2, 106, 138), Rect2(470, 2, 108, 136), Rect2(2, 2, 85, 155), Rect2(181, 2, 85, 152), Rect2(697, 2, 104, 134), Rect2(582, 2, 109, 134), Rect2(92, 2, 84, 154), Rect2(271, 2, 83, 151)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_q4ieg"]
@@ -175,10 +106,11 @@ graph_offset = Vector2(22, -86)
 [node name="Ant" type="CharacterBody2D" unique_id=23168265]
 script = ExtResource("1_3nrnv")
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1902048082]
-texture = ExtResource("1_oav7h")
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1829176583]
+texture = SubResource("AtlasTexture_btlx8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1928993400]
+position = Vector2(-4, -1)
 shape = SubResource("RectangleShape2D_7vhbf")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1408327888]
