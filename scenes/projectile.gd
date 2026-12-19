@@ -1,7 +1,7 @@
 class_name Projectile
 extends PathFollow2D
 
-@export var speed:float = 0.1
+@export var speed:float = 0.5 
 
 signal kill_player
 
@@ -12,7 +12,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	progress_ratio += delta*0.1
+	progress_ratio += delta*speed
 	pass
 
 

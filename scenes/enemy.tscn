@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://viksumcw2uly" path="res://scenes/enemy.gd" id="1_7p1mj"]
 [ext_resource type="Texture2D" uid="uid://c41siw87q6hcd" path="res://assets/animations/beetle_spray/beetle_spray.png" id="2_md0e3"]
+[ext_resource type="Script" uid="uid://insl6yjgodi7" path="res://scenes/projectile_path.gd" id="3_4ra3w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8tegq"]
 size = Vector2(104.9754, 428.5)
@@ -18,58 +19,46 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite:position")
+tracks/0/path = NodePath("Sprite:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [-0.8813913]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite:rotation")
+tracks/1/path = NodePath("Sprite:texture:atlas")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [-0.8813913]
+"update": 1,
+"values": [ExtResource("2_md0e3")]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite:texture:atlas")
+tracks/2/path = NodePath("Sprite:texture:region")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("2_md0e3")]
+"update": 0,
+"values": [Rect2(76, 2, 148, 251)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite:texture:region")
+tracks/3/path = NodePath("Sprite:offset")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Rect2(76, 2, 148, 251)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Sprite:offset")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -146,6 +135,15 @@ _data = {
 &"attack": SubResource("Animation_w5j00")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m80j2"]
+size = Vector2(1680.125, 400)
+
+[sub_resource type="Curve2D" id="Curve2D_5uy6h"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 187, 0, 0, 0, 0, 0, 788, 0, 0, 0, 0, 0, 766, 0)
+}
+point_count = 4
+
 [node name="Enemy" type="Node2D" unique_id=1662626525]
 script = ExtResource("1_7p1mj")
 
@@ -161,13 +159,33 @@ position = Vector2(-32, 0)
 shape = SubResource("RectangleShape2D_7p1mj")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=185077698]
+position = Vector2(-28, 181)
 rotation = -0.8813913
 texture = SubResource("AtlasTexture_4ra3w")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=37277610]
 libraries/ = SubResource("AnimationLibrary_5uy6h")
 
+[node name="AggroBox" type="Area2D" parent="." unique_id=1385267568]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AggroBox" unique_id=840565257]
+position = Vector2(-4.9375, 0)
+shape = SubResource("RectangleShape2D_m80j2")
+
+[node name="ProjectilePath" type="Path2D" parent="." unique_id=398897602]
+position = Vector2(-79, 161)
+rotation = 3.1415927
+scale = Vector2(0.93878824, 1)
+curve = SubResource("Curve2D_5uy6h")
+script = ExtResource("3_4ra3w")
+
+[node name="Timer" type="Timer" parent="ProjectilePath" unique_id=239847482]
+wait_time = 1.5
+
 [connection signal="body_entered" from="DeathBox" to="." method="_on_death_box_body_entered"]
 [connection signal="body_exited" from="DeathBox" to="." method="_on_death_box_body_exited"]
 [connection signal="body_entered" from="KillBox" to="." method="_on_kill_box_body_entered"]
 [connection signal="body_exited" from="KillBox" to="." method="_on_kill_box_body_exited"]
+[connection signal="body_entered" from="AggroBox" to="." method="_on_aggro_box_body_entered"]
+[connection signal="body_exited" from="AggroBox" to="." method="_on_aggro_box_body_exited"]
+[connection signal="timeout" from="ProjectilePath/Timer" to="ProjectilePath" method="_on_timer_timeout"]

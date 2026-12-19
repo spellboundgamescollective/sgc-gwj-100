@@ -1,6 +1,6 @@
 extends Path2D
 
-const MAX_PROJECTILES:int = 5
+const MAX_PROJECTILES:int = 2
 
 var num_projectiles:int = 0
 var projectile:PackedScene = preload("res://scenes/projectile.tscn")
