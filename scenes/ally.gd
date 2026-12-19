@@ -1,19 +1,38 @@
 extends CharacterBody2D
 
-
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
+  
+@export var ally_number:int = 0
+
+#var prev_position:Array[Vector2] = [Vector2(0,0), Vector2(0,0), Vector2(0,0), Vector2(0,0), Vector2(0,0)]
+#var pos_diff:Array[Vector2] = [Vector2(0,0), Vector2(0,0), Vector2(0,0), Vector2(0,0), Vector2(0,0)]
 
 var prev_position:Vector2
-var vel:Vector2
+var pos_diff:Vector2
 
-@onready var anim_tree:AnimationTree = $AnimationTree
+@onready var anim_tree:AnimationTree = $AnimTree
+@onready var sprite:Sprite2D = $Sprite
 
 func _ready() -> void:
 	anim_tree.active = true
 	
-func _physics_process(delta: float) -> void: 
-	vel = (global_position - prev_position)/delta
-	print(sign(vel.x))
-	anim_tree.set("parameters/move/blend_position", sign(vel.x))
+func _physics_process(_delta: float) -> void: 
+#	pos_diff[ally_number-1] = global_position - prev_position[ally_number-1]
+
+#	anim_tree.set("parameters/move/blend_position", signf(pos_diff[ally_number-1].x))
+			
+	pos_diff = global_position - prev_position
+	anim_tree.set("parameters/move/blend_position", signf(pos_diff.x))
+				
+#	var direction:float = Input.get_axis("left", "right")
+#	anim_tree.set("parameters/move/blend_position", )
+	#print(float(signf(vel.x)))
+
+	if sign(pos_diff.x) == 1:
+		sprite.flip_h = true
+	else:
+		sprite.flip_h = false
+
+	#prev_position[ally_number-1] = global_position
 	prev_position = global_position
