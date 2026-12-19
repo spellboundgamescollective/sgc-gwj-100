@@ -1,0 +1,185 @@
+{
+	"textures": [
+		{
+			"image": "beetle_spray.png",
+			"size": {
+				"w": 452,
+				"h": 1280
+			},
+			"sprites": [
+				{
+					"filename": "Beetle_animations-1.png",
+					"region": {
+						"x": 1,
+						"y": 1,
+						"w": 224,
+						"h": 254
+					},
+					"margin": {
+						"x": 47,
+						"y": 32,
+						"w": 161,
+						"h": 84
+					}
+				},
+				{
+					"filename": "Beetle_animations-2.png",
+					"region": {
+						"x": 227,
+						"y": 1,
+						"w": 224,
+						"h": 254
+					},
+					"margin": {
+						"x": 47,
+						"y": 32,
+						"w": 161,
+						"h": 84
+					}
+				},
+				{
+					"filename": "Beetle_animations-3.png",
+					"region": {
+						"x": 1,
+						"y": 257,
+						"w": 224,
+						"h": 254
+					},
+					"margin": {
+						"x": 47,
+						"y": 32,
+						"w": 161,
+						"h": 84
+					}
+				},
+				{
+					"filename": "Beetle_animations-4.png",
+					"region": {
+						"x": 227,
+						"y": 257,
+						"w": 224,
+						"h": 254
+					},
+					"margin": {
+						"x": 47,
+						"y": 32,
+						"w": 161,
+						"h": 84
+					}
+				},
+				{
+					"filename": "Beetle_animations-5.png",
+					"region": {
+						"x": 1,
+						"y": 513,
+						"w": 224,
+						"h": 254
+					},
+					"margin": {
+						"x": 47,
+						"y": 32,
+						"w": 161,
+						"h": 84
+					}
+				},
+				{
+					"filename": "Beetle_animations-6.png",
+					"region": {
+						"x": 227,
+						"y": 513,
+						"w": 224,
+						"h": 254
+					},
+					"margin": {
+						"x": 47,
+						"y": 32,
+						"w": 161,
+						"h": 84
+					}
+				},
+				{
+					"filename": "Beetle_animations-7.png",
+					"region": {
+						"x": 1,
+						"y": 769,
+						"w": 224,
+						"h": 254
+					},
+					"margin": {
+						"x": 47,
+						"y": 32,
+						"w": 161,
+						"h": 84
+					}
+				},
+				{
+					"filename": "Beetle_animations-8.png",
+					"region": {
+						"x": 227,
+						"y": 769,
+						"w": 224,
+						"h": 254
+					},
+					"margin": {
+						"x": 47,
+						"y": 32,
+						"w": 161,
+						"h": 84
+					}
+				},
+				{
+					"filename": "Beetle_animations-9.png",
+					"region": {
+						"x": 1,
+						"y": 1025,
+						"w": 224,
+						"h": 254
+					},
+					"margin": {
+						"x": 47,
+						"y": 32,
+						"w": 161,
+						"h": 84
+					}
+				},
+				{
+					"filename": "Beetle_animations-10.png",
+					"region": {
+						"x": 227,
+						"y": 1025,
+						"w": 151,
+						"h": 254
+					},
+					"margin": {
+						"x": 120,
+						"y": 32,
+						"w": 234,
+						"h": 84
+					}
+				}
+			]
+		}
+	],
+	"animations": [
+		{
+			"name": "Beetle_animations",
+			"frames": [
+				"Beetle_animations-1.png",
+				"Beetle_animations-2.png",
+				"Beetle_animations-3.png",
+				"Beetle_animations-4.png",
+				"Beetle_animations-5.png",
+				"Beetle_animations-6.png",
+				"Beetle_animations-7.png",
+				"Beetle_animations-8.png",
+				"Beetle_animations-9.png",
+				"Beetle_animations-10.png"
+			]
+		}
+	],
+	"meta": {
+		"app": "https://www.codeandweb.com/texturepacker",
+		"version": "1.1",
+		"smartupdate": "$TexturePacker:SmartUpdate:037134017d1a49cf98345dbf056b848b:4d80e72c132812f5deb644473be5f65d:b03e0506846b11409b17b887077031f1$"
+	}
+}

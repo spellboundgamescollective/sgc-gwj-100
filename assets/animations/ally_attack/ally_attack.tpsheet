@@ -1,0 +1,185 @@
+{
+	"textures": [
+		{
+			"image": "ally_attack.png",
+			"size": {
+				"w": 992,
+				"h": 152
+			},
+			"sprites": [
+				{
+					"filename": "Untitled_Artwork-1.png",
+					"region": {
+						"x": 1,
+						"y": 1,
+						"w": 88,
+						"h": 149
+					},
+					"margin": {
+						"x": 77,
+						"y": 40,
+						"w": 153,
+						"h": 77
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-2.png",
+					"region": {
+						"x": 91,
+						"y": 1,
+						"w": 86,
+						"h": 148
+					},
+					"margin": {
+						"x": 77,
+						"y": 40,
+						"w": 155,
+						"h": 78
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-3.png",
+					"region": {
+						"x": 179,
+						"y": 1,
+						"w": 86,
+						"h": 148
+					},
+					"margin": {
+						"x": 77,
+						"y": 40,
+						"w": 155,
+						"h": 78
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-4.png",
+					"region": {
+						"x": 267,
+						"y": 1,
+						"w": 86,
+						"h": 148
+					},
+					"margin": {
+						"x": 77,
+						"y": 40,
+						"w": 155,
+						"h": 78
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-5.png",
+					"region": {
+						"x": 355,
+						"y": 1,
+						"w": 86,
+						"h": 148
+					},
+					"margin": {
+						"x": 77,
+						"y": 40,
+						"w": 155,
+						"h": 78
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-6.png",
+					"region": {
+						"x": 443,
+						"y": 1,
+						"w": 90,
+						"h": 148
+					},
+					"margin": {
+						"x": 73,
+						"y": 40,
+						"w": 151,
+						"h": 78
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-7.png",
+					"region": {
+						"x": 535,
+						"y": 1,
+						"w": 102,
+						"h": 148
+					},
+					"margin": {
+						"x": 61,
+						"y": 40,
+						"w": 139,
+						"h": 78
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-8.png",
+					"region": {
+						"x": 639,
+						"y": 1,
+						"w": 110,
+						"h": 148
+					},
+					"margin": {
+						"x": 53,
+						"y": 40,
+						"w": 131,
+						"h": 78
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-9.png",
+					"region": {
+						"x": 751,
+						"y": 1,
+						"w": 120,
+						"h": 148
+					},
+					"margin": {
+						"x": 43,
+						"y": 40,
+						"w": 121,
+						"h": 78
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-10.png",
+					"region": {
+						"x": 873,
+						"y": 1,
+						"w": 116,
+						"h": 148
+					},
+					"margin": {
+						"x": 47,
+						"y": 40,
+						"w": 125,
+						"h": 78
+					}
+				}
+			]
+		}
+	],
+	"animations": [
+		{
+			"name": "Untitled_Artwork",
+			"frames": [
+				"Untitled_Artwork-1.png",
+				"Untitled_Artwork-2.png",
+				"Untitled_Artwork-3.png",
+				"Untitled_Artwork-4.png",
+				"Untitled_Artwork-5.png",
+				"Untitled_Artwork-6.png",
+				"Untitled_Artwork-7.png",
+				"Untitled_Artwork-8.png",
+				"Untitled_Artwork-9.png",
+				"Untitled_Artwork-10.png"
+			]
+		}
+	],
+	"meta": {
+		"app": "https://www.codeandweb.com/texturepacker",
+		"version": "1.1",
+		"smartupdate": "$TexturePacker:SmartUpdate:3fae93decbb0cc449b2f8fb633c275c5:55c695d321a9aed4a86d9dbe3788b9e0:288cd41c8a90e53ac5dd6d550170f637$"
+	}
+}
