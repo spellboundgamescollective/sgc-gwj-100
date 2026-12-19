@@ -12,6 +12,7 @@ var last_floor:bool = false
 var jumping:bool = false
 var in_cage:int = 0
 var can_kill:int = 0
+var last_direction:float
 @export var coyote_time:float = 0.1
 @export var jump_buffer_time:float = 0.1
 
@@ -66,11 +67,18 @@ func _physics_process(delta: float) -> void:
 	
 	if direction < 0:
 		sprite.flip_h = false
-	else:
+	elif direction > 0:
 		sprite.flip_h = true
 
-	move_and_slide()
+	if direction == 0 and last_direction > 0:
+		sprite.flip_h = true
+	elif direction == 0 and last_direction < 0:
+		sprite.flip_h = false
 
+	move_and_slide()
+	
+	last_direction = direction	
+	
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if (body is Player):
 		dead = true
