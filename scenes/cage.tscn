@@ -2,8 +2,14 @@
 
 [ext_resource type="Script" uid="uid://da8r5rtpqts6l" path="res://scenes/cage.gd" id="1_pw5cj"]
 [ext_resource type="Texture2D" uid="uid://cntuanu2k2qif" path="res://assets/ant cage.png" id="2_pw5cj"]
-[ext_resource type="Texture2D" uid="uid://bf3fblg88xdtl" path="res://icon.svg" id="1_qqn5r"]
 [ext_resource type="AudioStream" uid="uid://bw2yoa5e7s8qd" path="res://assets/sound_fx/Cage Audio.wav" id="3_uihcc"]
+[ext_resource type="AudioStream" uid="uid://6uyx7pmoa6bo" path="res://assets/sound_fx/Celeb A.wav" id="4_af1gf"]
+[ext_resource type="AudioStream" uid="uid://dhr30055b5jmf" path="res://assets/sound_fx/Celeb B.wav" id="5_p6q3i"]
+[ext_resource type="AudioStream" uid="uid://c3psoy8od4to7" path="res://assets/sound_fx/Celeb C.wav" id="6_tsfju"]
+[ext_resource type="AudioStream" uid="uid://c1gn0v6b31vha" path="res://assets/sound_fx/Celeb D.wav" id="7_ujwbq"]
+[ext_resource type="AudioStream" uid="uid://c4psescphspwr" path="res://assets/sound_fx/Celeb E.wav" id="8_1krpw"]
+[ext_resource type="AudioStream" uid="uid://byn55gffxx4v0" path="res://assets/sound_fx/Celeb F.wav" id="9_aer8b"]
+[ext_resource type="AudioStream" uid="uid://iahf88qsxb52" path="res://assets/sound_fx/Celeb G.wav" id="10_qymfo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m80j2"]
 size = Vector2(800, 581)
@@ -62,6 +68,16 @@ _data = {
 &"label_show": SubResource("Animation_f6fro")
 }
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_442uc"]
+streams_count = 7
+stream_0/stream = ExtResource("4_af1gf")
+stream_1/stream = ExtResource("5_p6q3i")
+stream_2/stream = ExtResource("6_tsfju")
+stream_3/stream = ExtResource("7_ujwbq")
+stream_4/stream = ExtResource("8_1krpw")
+stream_5/stream = ExtResource("9_aer8b")
+stream_6/stream = ExtResource("10_qymfo")
+
 [node name="Cage" type="Area2D" unique_id=937713826]
 script = ExtResource("1_pw5cj")
 
@@ -97,6 +113,10 @@ libraries/ = SubResource("AnimationLibrary_uihcc")
 
 [node name="CageAudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=68609489]
 stream = ExtResource("3_uihcc")
+
+[node name="AllyAudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=798150195]
+stream = SubResource("AudioStreamRandomizer_442uc")
+volume_db = 2.13
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
