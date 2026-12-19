@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c2kotn7poa1sx"
+path="res://.godot/imported/Cage Open.wav-c709cbdd7ff311abe8c4e8a7126a9b85.sample"
+
+[deps]
+
+source_file="res://assets/sound_fx/Cage Open.wav"
+dest_files=["res://.godot/imported/Cage Open.wav-c709cbdd7ff311abe8c4e8a7126a9b85.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

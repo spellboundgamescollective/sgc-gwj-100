@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://da8r5rtpqts6l" path="res://scenes/cage.gd" id="1_pw5cj"]
 [ext_resource type="Texture2D" uid="uid://bf3fblg88xdtl" path="res://icon.svg" id="1_qqn5r"]
+[ext_resource type="AudioStream" uid="uid://bw2yoa5e7s8qd" path="res://assets/sound_fx/Cage Audio.wav" id="3_uihcc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m80j2"]
 size = Vector2(800, 581)
@@ -84,5 +85,9 @@ text = "Free them! Viva la revolution!"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=179451248]
 libraries/ = SubResource("AnimationLibrary_uihcc")
 
+[node name="CageAudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=68609489]
+stream = ExtResource("3_uihcc")
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="hidden" from="." to="CageAudioPlayer" method="_on_cage_hidden"]
