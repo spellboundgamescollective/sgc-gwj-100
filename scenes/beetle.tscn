@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://dkc1ybvsg7jld"]
+
+[ext_resource type="Texture2D" uid="uid://c41siw87q6hcd" path="res://assets/animations/beetle_spray/beetle_spray.png" id="1_g2qrh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0feh"]
+atlas = ExtResource("1_g2qrh")
+region = Rect2(76, 2, 148, 251)
+
+[sub_resource type="Animation" id="Animation_g2qrh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.8813913]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:texture:atlas")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_g2qrh")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite:texture:region")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(76, 2, 148, 251)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite:offset")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_w5j00"]
+resource_name = "attack"
+length = 1.0833334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1, 88), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.8813913, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:texture:atlas")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_g2qrh")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite:texture:region")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.23333335, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.40000004, 0.43333334, 0.4666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(76, 2, 148, 251), Rect2(76, 2, 148, 251), Rect2(302, 2, 148, 251), Rect2(76, 258, 148, 251), Rect2(302, 258, 148, 251), Rect2(76, 514, 148, 251), Rect2(302, 514, 148, 251), Rect2(67, 770, 157, 251), Rect2(267, 770, 183, 251), Rect2(2, 1026, 222, 251)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite:offset")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.2, 0.40000004, 0.43333334, 0.4666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(-4.5, 0), Vector2(-17.5, 0), Vector2(-37, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c3xpc"]
+_data = {
+&"RESET": SubResource("Animation_g2qrh"),
+&"attack": SubResource("Animation_w5j00")
+}
+
+[node name="Beetle" type="Area2D" unique_id=588867434]
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=687153521]
+rotation = -0.8813913
+texture = SubResource("AtlasTexture_m0feh")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=148915976]
+position = Vector2(23, 116)
+gizmo_extents = 20.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1542256661]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1457679012]
+libraries/ = SubResource("AnimationLibrary_c3xpc")
