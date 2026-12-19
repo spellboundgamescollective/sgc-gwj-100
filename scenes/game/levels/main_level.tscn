@@ -2,6 +2,17 @@
 
 [ext_resource type="TileSet" uid="uid://ds27dkdcv213t" path="res://assets/tiles/platforms.tres" id="1_6614m"]
 [ext_resource type="PackedScene" uid="uid://c0vi7d02uwbx3" path="res://scenes/game/ant.tscn" id="2_6614m"]
+[ext_resource type="PackedScene" uid="uid://dkc1ybvsg7jld" path="res://scenes/beetle.tscn" id="3_oaxvu"]
+[ext_resource type="Texture2D" uid="uid://c7k61l5w4acv" path="res://assets/tiles/Background_tiles.jpg" id="4_6udff"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1j67l"]
+texture = ExtResource("4_6udff")
+texture_region_size = Vector2i(1920, 1080)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_hkuvh"]
+tile_size = Vector2i(1920, 1080)
+sources/0 = SubResource("TileSetAtlasSource_1j67l")
 
 [node name="MainLevel" type="Node2D" unique_id=1098087510]
 
@@ -13,3 +24,18 @@ tile_set = ExtResource("1_6614m")
 position = Vector2(191, -248)
 
 [node name="Camera2D" type="Camera2D" parent="Ant" unique_id=735158519]
+position = Vector2(-56, 54)
+
+[node name="Beetle" parent="." unique_id=588867434 instance=ExtResource("3_oaxvu")]
+z_index = -1
+position = Vector2(355, -63)
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1625758266]
+z_index = -2
+scroll_scale = Vector2(1.1, 1.1)
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="Parallax2D" unique_id=2116526902]
+z_index = -2
+tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAD+////AAAAAAAAAAD+/wAAAAAAAAAAAAD//wAAAAAAAAAAAAD+//7/AAAAAAAAAAD///7/AAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAABAAAAAAAAAAAAAAABAP//AAAAAAAAAAABAP7/AAAAAAAAAAAAAP7/AAAAAAAAAAD//wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD+//3/AAAAAAAAAAD+//z/AAAAAAAAAAD+//v/AAAAAAAAAAD+//r/AAAAAAAAAAD///v/AAAAAAAAAAAAAPv/AAAAAAAAAAD///z/AAAAAAAAAAAAAPz/AAAAAAAAAAABAPz/AAAAAAAAAAABAP3/AAAAAAAAAAACAP3/AAAAAAAAAAADAP3/AAAAAAAAAAAEAP3/AAAAAAAAAAADAP7/AAAAAAAAAAACAP7/AAAAAAAAAAAAAP3/AAAAAAAAAAD///3/AAAAAAAAAAD///r/AAAAAAAAAAAAAPr/AAAAAAAAAAABAPr/AAAAAAAAAAACAPr/AAAAAAAAAAADAPr/AAAAAAAAAAAEAPr/AAAAAAAAAAAEAPv/AAAAAAAAAAAEAPz/AAAAAAAAAAAEAP7/AAAAAAAAAAAEAP//AAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAADAAEAAAAAAAAAAAACAAEAAAAAAAAAAAACAAAAAAAAAAAAAAACAP//AAAAAAAAAAACAPz/AAAAAAAAAAACAPv/AAAAAAAAAAABAPv/AAAAAAAAAAADAPv/AAAAAAAAAAADAPz/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_hkuvh")
+metadata/_edit_lock_ = true
