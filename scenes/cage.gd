@@ -3,6 +3,8 @@ extends Area2D
 
 @onready var label:Label = $Label
 @onready var anim:AnimationPlayer = $AnimationPlayer
+@onready var audio:AudioStreamPlayer2D = $CageAudioPlayer
+@onready var sprite:Sprite2D = $CageSprite
 var is_occupied:bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -13,8 +15,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		if is_occupied:
-			var child:Sprite2D = get_child(0)
-			child.hide()
+			sprite.hide()
+			audio.play()
 	pass
 
 
