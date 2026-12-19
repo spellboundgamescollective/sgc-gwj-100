@@ -6,11 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://bnkiyuumvoe7u" path="res://assets/animations/main_character_running/main_character_running.png" id="2_svjo8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nmhn5"]
-atlas = ExtResource("2_nmhn5")
+atlas = ExtResource("2_svjo8")
 region = Rect2(220, 1, 85, 155)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7vhbf"]
-size = Vector2(125, 137.5)
+size = Vector2(126.5, 116)
 
 [sub_resource type="Animation" id="Animation_2f0xw"]
 length = 0.001
@@ -139,6 +139,8 @@ tracks/1/keys = {
 "values": [ExtResource("2_nmhn5")]
 }
 
+[sub_resource type="AudioStream" id="AudioStream_3nrnv"]
+
 [sub_resource type="Animation" id="Animation_5tacl"]
 resource_name = "running"
 length = 0.5833333
@@ -168,6 +170,21 @@ tracks/1/keys = {
 "update": 1,
 "values": [ExtResource("2_svjo8")]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": SubResource("AudioStream_3nrnv")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_q4ieg"]
 _data = {
@@ -229,7 +246,7 @@ script = ExtResource("1_3nrnv")
 texture = SubResource("AtlasTexture_nmhn5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1928993400]
-position = Vector2(-4, 4.25)
+position = Vector2(-3.25, 15)
 shape = SubResource("RectangleShape2D_7vhbf")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1408327888]
@@ -241,5 +258,7 @@ tree_root = SubResource("AnimationNodeStateMachine_m80j2")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
 parameters/move/blend_position = 0.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1219651898]
 
 [connection signal="animation_player_changed" from="AnimationTree" to="." method="_on_animation_tree_animation_player_changed"]
