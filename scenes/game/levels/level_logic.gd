@@ -66,8 +66,8 @@ func _on_ant_attach_ally(ally_number: int) -> void:
 			ally = ally1
 		2:
 			ally = ally2
-	#if !allies.has(ally):
-		#allies.push_back(ally)
+	if !allies.has(ally):
+		allies.push_back(ally)
 	pass # Replace with function body.
 
 
