@@ -27,7 +27,7 @@ var dead:bool = false
 func _ready() -> void:
 	anim_tree.active = true
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		if (in_cage != 0):
 			attach_ally.emit(in_cage)
@@ -79,20 +79,11 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		player_dies.emit()
 	pass # Replace with function body.
 
-
-func _on_cage_body_entered(body: Node2D) -> void:
+func _on_cage_body_entered(body: Node2D, extra_arg_0: int) -> void:
 	if (body is Player):
-		in_cage = 1
+		in_cage = extra_arg_0
 
 func _on_cage_body_exited(body: Node2D) -> void:
-	if (body is Player):
-		in_cage = 0
-
-func _on_cage_2_body_entered(body: Node2D) -> void:
-	if (body is Player):
-		in_cage = 2
-
-func _on_cage_2_body_exited(body: Node2D) -> void:
 	if (body is Player):
 		in_cage = 0
 
@@ -121,4 +112,16 @@ func _on_enemy_2_enemy_interact(interaction: int) -> void:
 			can_kill = 2
 		ENEMY_INTERACTIONS.EXIT_KILL:
 			can_kill = 0
-	pass # Replace with function body.
+
+
+func _on_enemy_enemy_interact(interaction: int, extra_arg_0: int) -> void:
+	match interaction:
+		ENEMY_INTERACTIONS.ENTER_DEATH:
+			dead = true
+		ENEMY_INTERACTIONS.ENTER_KILL:
+			can_kill = extra_arg_0 
+		ENEMY_INTERACTIONS.EXIT_KILL:
+			can_kill = 0
+		
+
+	
