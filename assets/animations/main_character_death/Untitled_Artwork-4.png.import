@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4sr4re8auxlk"
-path="res://.godot/imported/Untitled_Artwork-3.png-2fd9d943ba7867b4f10ee35a3895f461.ctex"
+uid="uid://c1apl6hutjy1q"
+path="res://.godot/imported/Untitled_Artwork-4.png-871474556681d656f31155be6148b447.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animations/main_character_death/maindeath/Untitled_Artwork-3.png"
-dest_files=["res://.godot/imported/Untitled_Artwork-3.png-2fd9d943ba7867b4f10ee35a3895f461.ctex"]
+source_file="res://assets/animations/main_character_death/Untitled_Artwork-4.png"
+dest_files=["res://.godot/imported/Untitled_Artwork-4.png-871474556681d656f31155be6148b447.ctex"]
 
 [params]
 

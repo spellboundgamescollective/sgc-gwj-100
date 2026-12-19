@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bi0mko53uk4nh"
-path="res://.godot/imported/Untitled_Artwork-8.png-fd474d8e44c5f5906847da60862912a8.ctex"
+uid="uid://c785wcbq18b5c"
+path="res://.godot/imported/Beetle_animations-2.png-51aff64c6c74c79598387fa9ff7efca0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animations/main_character_death/maindeath/Untitled_Artwork-8.png"
-dest_files=["res://.godot/imported/Untitled_Artwork-8.png-fd474d8e44c5f5906847da60862912a8.ctex"]
+source_file="res://assets/animations/beetle_spray/Beetle_animations-2.png"
+dest_files=["res://.godot/imported/Beetle_animations-2.png-51aff64c6c74c79598387fa9ff7efca0.ctex"]
 
 [params]
 

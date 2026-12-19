@@ -1,0 +1,153 @@
+{
+	"textures": [
+		{
+			"image": "main_character_death.png",
+			"size": {
+				"w": 456,
+				"h": 244
+			},
+			"sprites": [
+				{
+					"filename": "Untitled_Artwork-1.png",
+					"region": {
+						"x": 1,
+						"y": 1,
+						"w": 87,
+						"h": 149
+					},
+					"margin": {
+						"x": 48,
+						"y": 33,
+						"w": 131,
+						"h": 69
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-2.png",
+					"region": {
+						"x": 90,
+						"y": 1,
+						"w": 97,
+						"h": 151
+					},
+					"margin": {
+						"x": 38,
+						"y": 31,
+						"w": 121,
+						"h": 67
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-3.png",
+					"region": {
+						"x": 189,
+						"y": 1,
+						"w": 116,
+						"h": 143
+					},
+					"margin": {
+						"x": 30,
+						"y": 36,
+						"w": 102,
+						"h": 75
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-4.png",
+					"region": {
+						"x": 307,
+						"y": 1,
+						"w": 142,
+						"h": 126
+					},
+					"margin": {
+						"x": 19,
+						"y": 45,
+						"w": 76,
+						"h": 92
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-5.png",
+					"region": {
+						"x": 1,
+						"y": 154,
+						"w": 149,
+						"h": 88
+					},
+					"margin": {
+						"x": 28,
+						"y": 76,
+						"w": 69,
+						"h": 130
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-6.png",
+					"region": {
+						"x": 152,
+						"y": 154,
+						"w": 149,
+						"h": 88
+					},
+					"margin": {
+						"x": 38,
+						"y": 87,
+						"w": 69,
+						"h": 130
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-7.png",
+					"region": {
+						"x": 303,
+						"y": 154,
+						"w": 150,
+						"h": 85
+					},
+					"margin": {
+						"x": 45,
+						"y": 99,
+						"w": 68,
+						"h": 133
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-8.png",
+					"region": {
+						"x": 303,
+						"y": 154,
+						"w": 150,
+						"h": 85
+					},
+					"margin": {
+						"x": 45,
+						"y": 99,
+						"w": 68,
+						"h": 133
+					}
+				}
+			]
+		}
+	],
+	"animations": [
+		{
+			"name": "Untitled_Artwork",
+			"frames": [
+				"Untitled_Artwork-1.png",
+				"Untitled_Artwork-2.png",
+				"Untitled_Artwork-3.png",
+				"Untitled_Artwork-4.png",
+				"Untitled_Artwork-5.png",
+				"Untitled_Artwork-6.png",
+				"Untitled_Artwork-7.png",
+				"Untitled_Artwork-8.png"
+			]
+		}
+	],
+	"meta": {
+		"app": "https://www.codeandweb.com/texturepacker",
+		"version": "1.1",
+		"smartupdate": "$TexturePacker:SmartUpdate:dc41844137fc2d5a535480c2f8dd7fe0:7ad0c9c66891da4c365958a931c96d0d:a28cdef174a0745e04c7393ad229389d$"
+	}
+}

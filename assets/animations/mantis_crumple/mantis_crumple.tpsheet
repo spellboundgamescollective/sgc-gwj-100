@@ -1,0 +1,137 @@
+{
+	"textures": [
+		{
+			"image": "mantis_crumple.png",
+			"size": {
+				"w": 1880,
+				"h": 820
+			},
+			"sprites": [
+				{
+					"filename": "Untitled_Artwork-1.png",
+					"region": {
+						"x": 0,
+						"y": 0,
+						"w": 439,
+						"h": 435
+					},
+					"margin": {
+						"x": 188,
+						"y": 43,
+						"w": 388,
+						"h": 172
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-2.png",
+					"region": {
+						"x": 439,
+						"y": 0,
+						"w": 468,
+						"h": 450
+					},
+					"margin": {
+						"x": 155,
+						"y": 53,
+						"w": 359,
+						"h": 157
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-3.png",
+					"region": {
+						"x": 907,
+						"y": 0,
+						"w": 463,
+						"h": 432
+					},
+					"margin": {
+						"x": 147,
+						"y": 82,
+						"w": 364,
+						"h": 175
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-4.png",
+					"region": {
+						"x": 1370,
+						"y": 0,
+						"w": 510,
+						"h": 419
+					},
+					"margin": {
+						"x": 124,
+						"y": 100,
+						"w": 317,
+						"h": 188
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-5.png",
+					"region": {
+						"x": 0,
+						"y": 450,
+						"w": 538,
+						"h": 369
+					},
+					"margin": {
+						"x": 100,
+						"y": 122,
+						"w": 289,
+						"h": 238
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-6.png",
+					"region": {
+						"x": 538,
+						"y": 450,
+						"w": 549,
+						"h": 363
+					},
+					"margin": {
+						"x": 93,
+						"y": 128,
+						"w": 278,
+						"h": 244
+					}
+				},
+				{
+					"filename": "Untitled_Artwork-7.png",
+					"region": {
+						"x": 1087,
+						"y": 450,
+						"w": 557,
+						"h": 339
+					},
+					"margin": {
+						"x": 68,
+						"y": 139,
+						"w": 270,
+						"h": 268
+					}
+				}
+			]
+		}
+	],
+	"animations": [
+		{
+			"name": "Untitled_Artwork",
+			"frames": [
+				"Untitled_Artwork-1.png",
+				"Untitled_Artwork-2.png",
+				"Untitled_Artwork-3.png",
+				"Untitled_Artwork-4.png",
+				"Untitled_Artwork-5.png",
+				"Untitled_Artwork-6.png",
+				"Untitled_Artwork-7.png"
+			]
+		}
+	],
+	"meta": {
+		"app": "https://www.codeandweb.com/texturepacker",
+		"version": "1.1",
+		"smartupdate": "$TexturePacker:SmartUpdate:477c815cf33c67273307e233eb057bc2:b5b2de8309d206a5d223afc1cb05c2fb:65fca0470f4ff5ca9e859e4a3738e008$"
+	}
+}
