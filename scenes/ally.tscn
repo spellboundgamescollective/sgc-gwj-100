@@ -1,15 +1,29 @@
 [gd_scene format=3 uid="uid://cf7r8r6n7hns8"]
 
 [ext_resource type="Script" uid="uid://dky25kuaf7v8u" path="res://scenes/ally.gd" id="1_darf4"]
-[ext_resource type="Texture2D" uid="uid://dsoh5ovij7um0" path="res://assets/animations/ally_running/ally_running.png" id="2_p4fys"]
+[ext_resource type="Texture2D" uid="uid://cb3dxrj8uorr" path="res://assets/animations/ally_death/ally_death.png" id="2_darf4"]
+[ext_resource type="Texture2D" uid="uid://chxjlgt8ili3q" path="res://assets/animations/ally_attack/ally_attack.png" id="2_lwk5t"]
 [ext_resource type="Texture2D" uid="uid://bgy8kkjs3skpm" path="res://assets/animations/ally_jump/ally_jump.png" id="3_xx1w2"]
+[ext_resource type="Texture2D" uid="uid://dsoh5ovij7um0" path="res://assets/animations/ally_running/ally_running.png" id="5_darf4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lwk5t"]
-atlas = ExtResource("2_p4fys")
-region = Rect2(225, 2, 85, 155)
+atlas = ExtResource("3_xx1w2")
+region = Rect2(505, 252, 68, 143)
 
 [sub_resource type="Animation" id="Animation_2f0xw"]
 length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(505, 252, 68, 143)]
+}
 
 [sub_resource type="Animation" id="Animation_lwk5t"]
 resource_name = "attack"
@@ -24,32 +38,61 @@ tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.033333335, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
-"update": 0,
+"update": 1,
 "values": [Vector2(0, 0), Vector2(-1, -1), Vector2(-2.5, -1), Vector2(-8.5, -1), Vector2(-12.5, -1), Vector2(-17.5, -1), Vector2(-16, -1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite:texture:atlas:load_path")
+tracks/1/path = NodePath("Sprite:texture:region")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": ["res://.godot/imported/ally_attack.png-e78f8e6f28306b1a36801db967bc093c.ctex"]
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.099999994, 0.13333334, 0.16666669, 0.19999999, 0.23333335, 0.26666668, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(2, 2, 85, 147), Rect2(92, 2, 83, 145), Rect2(180, 2, 83, 145), Rect2(268, 2, 83, 145), Rect2(356, 2, 83, 145), Rect2(445, 2, 86, 145), Rect2(537, 2, 98, 145), Rect2(641, 2, 106, 145), Rect2(753, 2, 116, 145), Rect2(874, 2, 113, 145)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite:texture:region")
+tracks/2/path = NodePath("Sprite:texture:atlas")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.099999994, 0.13333334, 0.16666669, 0.19999999, 0.23333335, 0.26666668, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Rect2(2, 2, 85, 147), Rect2(92, 2, 83, 145), Rect2(180, 2, 83, 145), Rect2(268, 2, 83, 145), Rect2(356, 2, 83, 145), Rect2(445, 2, 86, 145), Rect2(537, 2, 98, 145), Rect2(641, 2, 106, 145), Rect2(753, 2, 116, 145), Rect2(874, 2, 113, 145)]
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_lwk5t")]
+}
+
+[sub_resource type="Animation" id="Animation_ouaj8"]
+resource_name = "death"
+length = 0.5
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture:atlas")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_darf4")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:texture:region")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(50, 473, 84, 145), Rect2(505, 252, 68, 143), Rect2(281, 256, 84, 141), Rect2(43, 267, 117, 123), Rect2(474, 79, 140, 84), Rect2(261, 90, 145, 84), Rect2(55, 101, 140, 82)]
 }
 
 [sub_resource type="Animation" id="Animation_lolj1"]
@@ -162,79 +205,62 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("2_p4fys")]
+"values": [ExtResource("5_darf4")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_lwx6x"]
 _data = {
 &"RESET": SubResource("Animation_2f0xw"),
 &"attack": SubResource("Animation_lwk5t"),
+&"death": SubResource("Animation_ouaj8"),
 &"idle": SubResource("Animation_lolj1"),
 &"jumping": SubResource("Animation_lck3i"),
 &"running": SubResource("Animation_5tacl")
 }
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3nrnv"]
-animation = &"jumping"
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m80j2"]
+size = Vector2(129, 135.5)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lwk5t"]
-animation = &"idle"
+animation = &"running"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_darf4"]
 animation = &"running"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ouaj8"]
-animation = &"running"
+animation = &"idle"
 
-[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_bsvr1"]
-blend_mode = 1
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_136s5"]
 blend_point_0/node = SubResource("AnimationNodeAnimation_lwk5t")
-blend_point_0/pos = 0.0
-blend_point_0/name = &"idle"
+blend_point_0/pos = -1.0
+blend_point_0/name = &"running"
 blend_point_1/node = SubResource("AnimationNodeAnimation_darf4")
 blend_point_1/pos = 1.0
-blend_point_1/name = &"running"
+blend_point_1/name = &"running 2"
 blend_point_2/node = SubResource("AnimationNodeAnimation_ouaj8")
-blend_point_2/pos = -1.0
-blend_point_2/name = &"running 2"
+blend_point_2/pos = 0.0
+blend_point_2/name = &"idle"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3nrnv"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lwk5t"]
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3u620"]
-advance_mode = 2
-advance_expression = "vel.y != 0"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lt158"]
-advance_mode = 2
-advance_expression = "vel.y == 0"
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_136s5"]
-states/Start/position = Vector2(258, 106)
-states/jumping/node = SubResource("AnimationNodeAnimation_3nrnv")
-states/jumping/position = Vector2(613, -18)
-states/move/node = SubResource("AnimationNodeBlendSpace1D_bsvr1")
-states/move/position = Vector2(593, 100)
-transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_3nrnv"), "move", "jumping", SubResource("AnimationNodeStateMachineTransition_3u620"), "jumping", "move", SubResource("AnimationNodeStateMachineTransition_lt158")]
-graph_offset = Vector2(-76, -68)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_m80j2"]
-size = Vector2(129, 135.5)
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_m80j2"]
+states/move/node = SubResource("AnimationNodeBlendSpace1D_136s5")
+states/move/position = Vector2(450, 91)
+transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_lwk5t")]
 
 [node name="Ally" type="CharacterBody2D" unique_id=1864430948]
+collision_layer = 4
+collision_mask = 4
 script = ExtResource("1_darf4")
+ally_number = null
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1131469200]
 texture = SubResource("AtlasTexture_lwk5t")
+offset = Vector2(0, 4)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1688948588]
 libraries/ = SubResource("AnimationLibrary_lwx6x")
-
-[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1789156969]
-tree_root = SubResource("AnimationNodeStateMachine_136s5")
-advance_expression_base_node = NodePath("..")
-anim_player = NodePath("../AnimationPlayer")
-parameters/move/blend_position = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=448552499]
 position = Vector2(-1, 3.25)
@@ -242,3 +268,8 @@ shape = SubResource("RectangleShape2D_m80j2")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=593102109]
 position = Vector2(2, 71)
+
+[node name="AnimTree" type="AnimationTree" parent="." unique_id=435932384]
+tree_root = SubResource("AnimationNodeStateMachine_m80j2")
+anim_player = NodePath("../AnimationPlayer")
+parameters/move/blend_position = 0.0
