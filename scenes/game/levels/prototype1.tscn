@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://bpslh2vrpibv2" path="res://scenes/cage.tscn" id="7_tcmrl"]
 [ext_resource type="Texture2D" uid="uid://ch4opbngfsr8" path="res://assets/ui/Shoot_Pressed.png" id="8_07m48"]
 [ext_resource type="PackedScene" uid="uid://c5ukp7w1y4bb2" path="res://scenes/enemy.tscn" id="8_t62hh"]
-[ext_resource type="Script" uid="uid://insl6yjgodi7" path="res://scenes/projectile_path.gd" id="8_uae8j"]
 [ext_resource type="Texture2D" uid="uid://cnl0rqbcjdb5" path="res://assets/ui/03_Right.png" id="9_axktb"]
 [ext_resource type="Texture2D" uid="uid://cpisb3762pssv" path="res://assets/ui/04_Right_Pressed.png" id="10_wgi4f"]
 [ext_resource type="Texture2D" uid="uid://dysshvlnfyreq" path="res://assets/ui/05_Up.png" id="11_w1jg2"]
@@ -21,12 +20,6 @@ size = Vector2(1770, 92)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qfy1a"]
 size = Vector2(248, 39.5)
-
-[sub_resource type="Curve2D" id="Curve2D_8vf4i"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 187, 0, 0, 0, 0, 0, 788, 0, 0, 0, 0, 0, 766, 0)
-}
-point_count = 4
 
 [node name="Prototype1" type="Node2D" unique_id=998696983]
 script = ExtResource("1_suprd")
@@ -251,8 +244,10 @@ z_index = 1
 position = Vector2(999, 380)
 
 [node name="Camera2D" type="Camera2D" parent="Ant" unique_id=255802807]
+visible = false
 
 [node name="TouchScreenLeft" type="TouchScreenButton" parent="Ant" unique_id=1528068617]
+visible = false
 position = Vector2(-892.00006, 211.00002)
 scale = Vector2(15, 15)
 texture_normal = ExtResource("5_uae8j")
@@ -260,6 +255,7 @@ texture_pressed = ExtResource("6_yckb2")
 action = "left"
 
 [node name="TouchScreenUp" type="TouchScreenButton" parent="Ant" unique_id=584330889]
+visible = false
 position = Vector2(341, 233)
 scale = Vector2(15, 15)
 texture_normal = ExtResource("7_fh4e0")
@@ -267,6 +263,7 @@ texture_pressed = ExtResource("8_07m48")
 action = "up"
 
 [node name="TouchScreenRight" type="TouchScreenButton" parent="Ant" unique_id=1916294341]
+visible = false
 position = Vector2(-488.00006, 203)
 scale = Vector2(15, 15)
 texture_normal = ExtResource("9_axktb")
@@ -274,6 +271,7 @@ texture_pressed = ExtResource("10_wgi4f")
 action = "right"
 
 [node name="TouchScreenDown" type="TouchScreenButton" parent="Ant" unique_id=502742028]
+visible = false
 position = Vector2(642, 60)
 scale = Vector2(15, 15)
 texture_normal = ExtResource("11_w1jg2")
@@ -295,17 +293,6 @@ rotation = 3.1415927
 [node name="Enemy2" parent="EnemyNodes" unique_id=804595854 instance=ExtResource("8_t62hh")]
 position = Vector2(2435, 560)
 
-[node name="ProjectilePath" type="Path2D" parent="." unique_id=963884388]
-position = Vector2(2347, 581)
-rotation = 3.1415927
-scale = Vector2(0.93878824, 1)
-curve = SubResource("Curve2D_8vf4i")
-script = ExtResource("8_uae8j")
-
-[node name="Timer" type="Timer" parent="ProjectilePath" unique_id=1399998566]
-wait_time = 0.5
-autostart = true
-
 [connection signal="attach_ally" from="Ant" to="." method="_on_ant_attach_ally"]
 [connection signal="kill_enemy" from="Ant" to="." method="_on_ant_kill_enemy"]
 [connection signal="player_dies" from="Ant" to="." method="_on_ant_player_dies"]
@@ -316,4 +303,3 @@ autostart = true
 [connection signal="body_exited" from="Cage2" to="Ant" method="_on_cage_2_body_exited"]
 [connection signal="enemy_interact" from="EnemyNodes/Enemy1" to="Ant" method="_on_enemy_1_enemy_interact"]
 [connection signal="enemy_interact" from="EnemyNodes/Enemy2" to="Ant" method="_on_enemy_2_enemy_interact"]
-[connection signal="timeout" from="ProjectilePath/Timer" to="ProjectilePath" method="_on_timer_timeout"]

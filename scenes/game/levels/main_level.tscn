@@ -112,10 +112,10 @@ ally_number = 5
 [node name="EnemyNodes" type="Node2D" parent="." unique_id=766459780]
 
 [node name="Enemy1" parent="EnemyNodes" unique_id=1662626525 instance=ExtResource("15_wrt8i")]
-position = Vector2(229, -219)
+position = Vector2(220, -214)
 
 [node name="Enemy2" parent="EnemyNodes" unique_id=656884607 instance=ExtResource("15_wrt8i")]
-position = Vector2(-200, -375)
+position = Vector2(-284, -342)
 
 [connection signal="attach_ally" from="Ant" to="." method="_on_ant_attach_ally"]
 [connection signal="kill_enemy" from="Ant" to="." method="_on_ant_kill_enemy"]
