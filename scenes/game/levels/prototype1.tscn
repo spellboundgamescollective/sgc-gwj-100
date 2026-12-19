@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dkeqnxu0aek1p"]
 
 [ext_resource type="PackedScene" uid="uid://c0vi7d02uwbx3" path="res://scenes/game/ant.tscn" id="1_i1kd0"]
-[ext_resource type="Script" uid="uid://cf5d2w0qkfw44" path="res://scenes/game/levels/prototype_1.gd" id="1_suprd"]
+[ext_resource type="Script" uid="uid://cf5d2w0qkfw44" path="res://scenes/game/levels/level_logic.gd" id="1_suprd"]
 [ext_resource type="Texture2D" uid="uid://bf3fblg88xdtl" path="res://icon.svg" id="2_c7wle"]
 [ext_resource type="Texture2D" uid="uid://cdsudxbbxdvhu" path="res://assets/ui/01_Left.png" id="5_uae8j"]
 [ext_resource type="PackedScene" uid="uid://cf7r8r6n7hns8" path="res://scenes/ally.tscn" id="6_staa6"]
@@ -223,21 +223,25 @@ collision_layer = 8
 collision_mask = 0
 
 [node name="Ally2" parent="AllyNodes" unique_id=1635075426 instance=ExtResource("6_staa6")]
+visible = false
 position = Vector2(3728, -7)
 collision_layer = 8
 collision_mask = 0
 
 [node name="Ally3" parent="AllyNodes" unique_id=911460500 instance=ExtResource("6_staa6")]
+visible = false
 position = Vector2(1258, 261)
 collision_layer = 8
 collision_mask = 0
 
 [node name="Ally4" parent="AllyNodes" unique_id=1181147337 instance=ExtResource("6_staa6")]
+visible = false
 position = Vector2(1015, 181)
 collision_layer = 8
 collision_mask = 0
 
 [node name="Ally5" parent="AllyNodes" unique_id=800801266 instance=ExtResource("6_staa6")]
+visible = false
 position = Vector2(1584, 257)
 collision_layer = 8
 collision_mask = 0
