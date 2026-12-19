@@ -10,8 +10,9 @@ const TPS = 60 # Ticks per second in _physics_process()
 
 
 var player_buffer:Array[Vector2] = []
+#var direction_buffer:Array[float] = []
 var cages:Array[StringName] = ["cage1", "cage2"]
-var allies:Array[CharacterBody2D] = []
+var allies:Array[Ally] = []
 var tick_spacing:int = roundi(TPS*spacing)
 var counter:int = 0
 
@@ -37,17 +38,23 @@ func _ready() -> void:
 		ts_up.hide()
 
 func _physics_process(_delta:float) -> void:
-	player_buffer.push_front(player.global_position) # Add player global position to buffer
+	player_buffer.push_front(player.global_position)# Add player global position to buffer
+	#direction_buffer.push_front(Input.get_axis("left","right"))
+
 	if player_buffer.size() > allies.size() * tick_spacing and allies.size() > 0:
 		for i:int in range(allies.size()):
 		
 			# Determine where the player was "spacing" seconds ago
+			var ally_current:Ally = allies[i]
 			var target:Vector2 = player_buffer[(i + 1) * tick_spacing]
-			allies[i].global_position = target
-				
+			#var direction_target:float = direction_buffer[(i+1) * tick_spacing]
+			ally_current.global_position = target
+			#ally_current.set_blend_position(direction_target)
+
 	# First in, first outsgc-gwj-100
 	if player_buffer.size() > BUFFER_MAX_SIZE:
 		player_buffer.pop_back()
+		#direction_buffer.pop_back()
 		
 func _on_ant_player_dies() -> void:
 	level_lost.emit()

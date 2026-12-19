@@ -1,3 +1,5 @@
+class_name Ally
+
 extends CharacterBody2D
 
 const SPEED = 300.0
@@ -18,21 +20,14 @@ func _ready() -> void:
 	anim_tree.active = true
 	
 func _physics_process(_delta: float) -> void: 
-#	pos_diff[ally_number-1] = global_position - prev_position[ally_number-1]
-
-#	anim_tree.set("parameters/move/blend_position", signf(pos_diff[ally_number-1].x))
-			
 	pos_diff = global_position - prev_position
 	anim_tree.set("parameters/move/blend_position", signf(pos_diff.x))
-				
-#	var direction:float = Input.get_axis("left", "right")
-#	anim_tree.set("parameters/move/blend_position", )
-	#print(float(signf(vel.x)))
 
-	if sign(pos_diff.x) == 1:
+	if signf(pos_diff.x) == 1:
 		sprite.flip_h = true
 	else:
 		sprite.flip_h = false
+
 
 	#prev_position[ally_number-1] = global_position
 	prev_position = global_position

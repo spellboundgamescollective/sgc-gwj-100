@@ -88,26 +88,22 @@ ally_number = 1
 [node name="Cage2" parent="CageNodes" unique_id=185322793 instance=ExtResource("5_1j67l")]
 position = Vector2(2013, -4906)
 
-[node name="Ally2" parent="CageNodes/Cage2" unique_id=614088041 instance=ExtResource("6_uquup")]
-ally_number = 2
+[node name="Ally2" parent="CageNodes/Cage2" unique_id=935896045 instance=ExtResource("6_uquup")]
 
 [node name="Cage3" parent="CageNodes" unique_id=813922717 instance=ExtResource("5_1j67l")]
 position = Vector2(1093, -4939)
 
-[node name="Ally3" parent="CageNodes/Cage3" unique_id=1509288879 instance=ExtResource("6_uquup")]
-ally_number = 3
+[node name="Ally3" parent="CageNodes/Cage3" unique_id=380676173 instance=ExtResource("6_uquup")]
 
 [node name="Cage4" parent="CageNodes" unique_id=842838845 instance=ExtResource("5_1j67l")]
 position = Vector2(3131, -4928)
 
-[node name="Ally4" parent="CageNodes/Cage4" unique_id=1464343816 instance=ExtResource("6_uquup")]
-ally_number = 4
+[node name="Ally4" parent="CageNodes/Cage4" unique_id=492599197 instance=ExtResource("6_uquup")]
 
 [node name="Cage5" parent="CageNodes" unique_id=1809094199 instance=ExtResource("5_1j67l")]
 position = Vector2(4081, -4969)
 
-[node name="Ally5" parent="CageNodes/Cage5" unique_id=482702724 instance=ExtResource("6_uquup")]
-ally_number = 5
+[node name="Ally5" parent="CageNodes/Cage5" unique_id=676033490 instance=ExtResource("6_uquup")]
 
 [node name="EnemyNodes" type="Node2D" parent="." unique_id=766459780]
 
