@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://insl6yjgodi7" path="res://scenes/projectile_path.gd" id="3_4ra3w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7p1mj"]
-size = Vector2(169, 430)
+size = Vector2(247, 163)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ra3w"]
 atlas = ExtResource("2_md0e3")
@@ -60,6 +60,18 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Label:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_w5j00"]
@@ -126,10 +138,44 @@ tracks/4/keys = {
 "values": [Vector2(0, 0), Vector2(-4.5, 0), Vector2(-17.5, 0), Vector2(-37, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_5uy6h"]
+resource_name = "label_hide"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4ra3w"]
+resource_name = "label_show"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5uy6h"]
 _data = {
 &"RESET": SubResource("Animation_g2qrh"),
-&"attack": SubResource("Animation_w5j00")
+&"attack": SubResource("Animation_w5j00"),
+&"label_hide": SubResource("Animation_5uy6h"),
+&"label_show": SubResource("Animation_4ra3w")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m80j2"]
@@ -144,10 +190,10 @@ point_count = 4
 [node name="Enemy" type="Node2D" unique_id=1662626525]
 script = ExtResource("1_7p1mj")
 
-[node name="KillBox" type="Area2D" parent="." unique_id=1924794868]
+[node name="InteractBox" type="Area2D" parent="." unique_id=1924794868]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="KillBox" unique_id=377966419]
-position = Vector2(-32, 0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractBox" unique_id=377966419]
+position = Vector2(-10.5, 133.5)
 shape = SubResource("RectangleShape2D_7p1mj")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=185077698]
@@ -174,8 +220,16 @@ script = ExtResource("3_4ra3w")
 [node name="Timer" type="Timer" parent="ProjectilePath" unique_id=239847482]
 wait_time = 1.5
 
-[connection signal="body_entered" from="KillBox" to="." method="_on_kill_box_body_entered"]
-[connection signal="body_exited" from="KillBox" to="." method="_on_kill_box_body_exited"]
+[node name="Label" type="Label" parent="." unique_id=491040571]
+modulate = Color(1, 1, 1, 0)
+offset_left = -154.0
+offset_top = 10.0
+offset_right = 152.0
+offset_bottom = 33.0
+text = "Attack them and take back your colony!"
+
+[connection signal="body_entered" from="InteractBox" to="." method="_on_interact_box_body_entered"]
+[connection signal="body_exited" from="InteractBox" to="." method="_on_interact_box_body_exited"]
 [connection signal="body_entered" from="AggroBox" to="." method="_on_aggro_box_body_entered"]
 [connection signal="body_exited" from="AggroBox" to="." method="_on_aggro_box_body_exited"]
 [connection signal="ant_player_dies" from="ProjectilePath" to="." method="_on_projectile_path_ant_player_dies"]
