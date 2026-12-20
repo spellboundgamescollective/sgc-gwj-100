@@ -14,7 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://c4ved08ryjb3y" path="res://assets/sound_fx/Walk-04.wav" id="10_3b25m"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_62r0e"]
-atlas = ExtResource("2_svjo8")
+atlas = ExtResource("2_nmhn5")
 region = Rect2(220, 1, 85, 155)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7vhbf"]

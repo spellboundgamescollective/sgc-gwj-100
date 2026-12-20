@@ -8,7 +8,6 @@ const TPS = 60 # Ticks per second in _physics_process()
 @export var spacing:float = 0.3 # How far apart in seconds each ally will be
 @export var ally_speed:float = 300
 
-
 var player_buffer:Array[Vector2] = []
 var cages:Array[StringName] = ["cage1", "cage2"]
 var allies:Array[Ally] = []

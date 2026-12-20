@@ -15,14 +15,15 @@ var can_kill:int = 0
 var last_direction:float
 @export var coyote_time:float = 0.1
 @export var jump_buffer_time:float = 0.1
+@export var allies:int = 0
+@export var enemies:int = 0
+
 
 var _coyote_timer:float = 0.0
 var _jump_buffer_timer:float = 0.0
 var dead:bool = false
-
 @onready var anim_tree:AnimationTree = $AnimationTree
 @onready var sprite:Sprite2D = $Sprite
-
 @onready var state_machine:AnimationNodeStateMachinePlayback = $AnimationTree.get("parameters/playback")
 
 func _ready() -> void:
@@ -32,8 +33,10 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		if (in_cage != 0):
 			attach_ally.emit(in_cage)
+			allies += 1<< in_cage # Adding which ally is added to bitmap
 		if (can_kill != 0):
 			kill_enemy.emit(can_kill)
+			enemies += 1<< can_kill # Adding which enemy is killed to bitmap
 		pass # make bug follow
 
 func _physics_process(delta: float) -> void:
@@ -100,26 +103,6 @@ enum ENEMY_INTERACTIONS {
 	ENTER_KILL,
 	EXIT_KILL
 }
-
-#func _on_enemy_1_enemy_interact(interaction: int) -> void:
-#	match interaction:
-#		ENEMY_INTERACTIONS.ENTER_DEATH:
-#			dead = true
-#		ENEMY_INTERACTIONS.ENTER_KILL:
-#			can_kill = 1
-#		ENEMY_INTERACTIONS.EXIT_KILL:
-#			can_kill = 0
-#	pass # Replace with function body.
-
-
-#func _on_enemy_2_enemy_interact(interaction: int) -> void:
-#	match interaction:
-#		ENEMY_INTERACTIONS.ENTER_DEATH:
-#			dead = true
-#		ENEMY_INTERACTIONS.ENTER_KILL:
-#			can_kill = 2
-#		ENEMY_INTERACTIONS.EXIT_KILL:
-#			can_kill = 0
 
 func _on_enemy_enemy_interact(interaction: int, extra_arg_0: int) -> void:
 	match interaction:
