@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 signal player_dies
 signal attach_ally(ally_number:int)
-signal kill_enemy(enemy_number:int)
+signal kill_enemy(enemy:Enemy)
 const SPEED = 500.0
 const JUMP_VELOCITY = -1250
 var coyote_frames:float = 30.0
@@ -13,6 +13,7 @@ var jumping:bool = false
 var in_cage:int = 0
 var can_kill:int = 0
 var last_direction:float
+var num_allies:int = 0
 @export var coyote_time:float = 0.1
 @export var jump_buffer_time:float = 0.1
 
@@ -32,6 +33,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		if (in_cage != 0):
 			attach_ally.emit(in_cage)
+			num_allies = num_allies + 1
 		if (can_kill != 0):
 			kill_enemy.emit(can_kill)
 		pass # make bug follow

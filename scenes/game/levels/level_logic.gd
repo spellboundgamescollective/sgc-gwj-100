@@ -8,6 +8,7 @@ const TPS = 60 # Ticks per second in _physics_process()
 @export var spacing:float = 0.3 # How far apart in seconds each ally will be
 @export var ally_speed:float = 300
 @export var allies:Array[Ally] = []
+@export var enemies:Array[Enemy] = []
 
 var player_buffer:Array[Vector2] = []
 var cages:Array[StringName] = ["cage1", "cage2"]
@@ -24,8 +25,8 @@ var counter:int = 0
 @onready var ally3:CharacterBody2D = $CageNodes/Cage3/Ally3
 @onready var ally4:CharacterBody2D = $CageNodes/Cage4/Ally4
 @onready var ally5:CharacterBody2D = $CageNodes/Cage5/Ally5
-@onready var enemy1:Node2D = $EnemyNodes/Enemy1
-@onready var enemy2:Node2D = $EnemyNodes/Enemy2
+@onready var enemy1:Enemy = $EnemyNodes/Enemy1
+@onready var enemy2:Enemy = $EnemyNodes/Enemy2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -85,8 +86,10 @@ func _on_ant_attach_ally(ally_number: int) -> void:
 		allies.push_back(ally)
 	pass # Replace with function body.
 
-func _on_ant_kill_enemy(enemy_number: int) -> void:
-	var enemy:Node2D
+func _on_ant_kill_enemy(enemy:Enemy) -> void:
+	var enemy:Enemy = get_node("EnemyNodes/Enemy" + str(enemy_number))
+	
+			
 	match enemy_number:
 		0:
 			return
@@ -97,6 +100,7 @@ func _on_ant_kill_enemy(enemy_number: int) -> void:
 				return
 		2:
 			enemy = enemy2
+	
 	enemy.hide()
 	pass # Replace with function body.
 

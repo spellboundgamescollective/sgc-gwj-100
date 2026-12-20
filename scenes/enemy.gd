@@ -1,4 +1,6 @@
+class_name Enemy
 extends Node2D
+
 
 signal enemy_interact(interaction:ENEMY_INTERACTIONS)
 signal ant_player_dies
@@ -8,6 +10,8 @@ enum ENEMY_INTERACTIONS {
 	ENTER_KILL,
 	EXIT_KILL
 }
+
+@export var toughness:int = 0
 
 @onready var projectile_path:Path2D = $ProjectilePath
 @onready var timer:Timer = $ProjectilePath/Timer
@@ -26,6 +30,8 @@ func _on_death_box_body_entered(body: Node2D) -> void:
 
 func _on_kill_box_body_entered(body: Node2D) -> void:
 	if(body is Player):
+		if()
+		
 		enemy_interact.emit(ENEMY_INTERACTIONS.ENTER_KILL)
 
 func _on_kill_box_body_exited(body: Node2D) -> void:

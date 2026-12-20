@@ -163,7 +163,6 @@ position = Vector2(-127, -108)
 texture = SubResource("AtlasTexture_m80j2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1791831578]
-visible = false
 position = Vector2(-4, -36)
 shape = SubResource("RectangleShape2D_m80j2")
 

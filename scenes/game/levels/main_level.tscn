@@ -72,6 +72,11 @@ texture_normal = ExtResource("10_rtloh")
 texture_pressed = ExtResource("11_mnugn")
 action = "up"
 
+[node name="GameStateHelper" type="Node" parent="Ant" unique_id=633800541]
+script = ExtResource("16_5u78p")
+save_properties = Array[String](["global_position"])
+metadata/_custom_type_script = "uid://cp56nbifw50kl"
+
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1625758266]
 z_index = -2
 scroll_scale = Vector2(1.1, 1.1)
