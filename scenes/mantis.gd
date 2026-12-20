@@ -1,6 +1,7 @@
 extends Area2D
 
 @onready var anim_player:AnimationPlayer = $AnimationPlayer
+@onready var sprite:Sprite2D = $MantisSprite
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -13,5 +14,6 @@ func _process(delta: float) -> void:
 
 func play_anim(animation:String) -> void:
 	anim_player.play(animation)
-	await anim_player.animation_finished
 	
+func set_texture(texture:String) -> void:
+	sprite.texture = load("res://assets/game_guillotine/"+str(texture)+".png")

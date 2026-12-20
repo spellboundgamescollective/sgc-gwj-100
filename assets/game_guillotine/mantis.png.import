@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkj8lbgaosdv2"
-path="res://.godot/imported/Untitled_Artwork-2.png-c25194e623919fed84a78d7f60d72c56.ctex"
+uid="uid://bkya30yn7bqr8"
+path="res://.godot/imported/mantis.png-f549fd3eaed3259d2b0a52787052cb7e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/game_guillotine/Untitled_Artwork-2.png"
-dest_files=["res://.godot/imported/Untitled_Artwork-2.png-c25194e623919fed84a78d7f60d72c56.ctex"]
+source_file="res://assets/game_guillotine/mantis.png"
+dest_files=["res://.godot/imported/mantis.png-f549fd3eaed3259d2b0a52787052cb7e.ctex"]
 
 [params]
 

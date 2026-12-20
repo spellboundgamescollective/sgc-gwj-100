@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bi0fdxseyrpcy"
-path="res://.godot/imported/Untitled_Artwork-5.png-3384d13adf531aedbd52a9a371f46972.ctex"
+uid="uid://b6qxny5smeqnl"
+path="res://.godot/imported/headless_body.png-f74721bdfd1fe9738827407e6af6d2b9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/game_guillotine/Untitled_Artwork-5.png"
-dest_files=["res://.godot/imported/Untitled_Artwork-5.png-3384d13adf531aedbd52a9a371f46972.ctex"]
+source_file="res://assets/game_guillotine/headless_body.png"
+dest_files=["res://.godot/imported/headless_body.png-f74721bdfd1fe9738827407e6af6d2b9.ctex"]
 
 [params]
 

@@ -188,12 +188,13 @@ _data = {
 point_count = 4
 
 [node name="Enemy" type="Node2D" unique_id=1662626525]
+position = Vector2(0, -4)
 script = ExtResource("1_7p1mj")
 
 [node name="InteractBox" type="Area2D" parent="." unique_id=1924794868]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractBox" unique_id=377966419]
-position = Vector2(-10.5, 133.5)
+position = Vector2(-10, 52)
 shape = SubResource("RectangleShape2D_7p1mj")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=185077698]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxkard1g0ksjo"
-path="res://.godot/imported/Untitled_Artwork-4.png-40f1491085e1259d849ebf813ddd12f5.ctex"
+uid="uid://drylr0q2p7cyx"
+path="res://.godot/imported/throne room background mask.jpg-06c738e7937cb50efeeebae0e744add0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/game_guillotine/Untitled_Artwork-4.png"
-dest_files=["res://.godot/imported/Untitled_Artwork-4.png-40f1491085e1259d849ebf813ddd12f5.ctex"]
+source_file="res://assets/throne room background mask.jpg"
+dest_files=["res://.godot/imported/throne room background mask.jpg-06c738e7937cb50efeeebae0e744add0.ctex"]
 
 [params]
 

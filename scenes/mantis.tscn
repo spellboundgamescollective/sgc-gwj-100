@@ -3,10 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bhmwhmdh43vtv" path="res://assets/animations/mantis_crumple/mantis_crumple.png" id="1_1ktl6"]
 [ext_resource type="Script" uid="uid://bghluho04ltyd" path="res://scenes/mantis.gd" id="1_boj57"]
 [ext_resource type="Texture2D" uid="uid://fsx8u307y5ha" path="res://assets/animations/mantis_lasers/mantis_lasers.png" id="2_boj57"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1ktl6"]
-atlas = ExtResource("1_1ktl6")
-region = Rect2(448, 2, 458, 446)
+[ext_resource type="Texture2D" uid="uid://b8hpj2rcghip1" path="res://assets/game_guillotine/kneeling_mantis.png" id="2_wcrpa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m80j2"]
 atlas = ExtResource("2_boj57")
@@ -194,7 +191,7 @@ _data = {
 script = ExtResource("1_boj57")
 
 [node name="MantisSprite" type="Sprite2D" parent="." unique_id=154760992]
-texture = SubResource("AtlasTexture_1ktl6")
+texture = ExtResource("2_wcrpa")
 
 [node name="LasersSprite" type="Sprite2D" parent="MantisSprite" unique_id=1602832926]
 visible = false
