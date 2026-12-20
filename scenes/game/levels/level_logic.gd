@@ -10,7 +10,6 @@ const TPS = 60 # Ticks per second in _physics_process()
 
 
 var player_buffer:Array[Vector2] = []
-#var direction_buffer:Array[float] = []
 var cages:Array[StringName] = ["cage1", "cage2"]
 var allies:Array[Ally] = []
 var tick_spacing:int = roundi(TPS*spacing)
@@ -39,22 +38,26 @@ func _ready() -> void:
 
 func _physics_process(_delta:float) -> void:
 	player_buffer.push_front(player.global_position)# Add player global position to buffer
-	#direction_buffer.push_front(Input.get_axis("left","right"))
 
+	# We need to determine when the ally is in the same location as the player
 	if player_buffer.size() > allies.size() * tick_spacing and allies.size() > 0:
 		for i:int in range(allies.size()):
 		
 			# Determine where the player was "spacing" seconds ago
 			var ally_current:Ally = allies[i]
 			var target:Vector2 = player_buffer[(i + 1) * tick_spacing]
-			#var direction_target:float = direction_buffer[(i+1) * tick_spacing]
-			ally_current.global_position = target
-			#ally_current.set_blend_position(direction_target)
+			
+			if target == player.global_position:
+				var tween:Tween = create_tween()
+				tween.tween_property(ally_current, "global_position", target - Vector2(50*(i+1), 0), 0.2)
+				ally_current.stop_animation()
+			else:
+				ally_current.global_position = target
+			
 
-	# First in, first outsgc-gwj-100
+	# First in, first out
 	if player_buffer.size() > BUFFER_MAX_SIZE:
 		player_buffer.pop_back()
-		#direction_buffer.pop_back()
 		
 func _on_ant_player_dies() -> void:
 	level_lost.emit()
@@ -73,10 +76,15 @@ func _on_ant_attach_ally(ally_number: int) -> void:
 			ally = ally1
 		2:
 			ally = ally2
+		3:
+			ally = ally3
+		4:
+			ally = ally4
+		5:
+			ally = ally 5
 	if !allies.has(ally):
 		allies.push_back(ally)
 	pass # Replace with function body.
-
 
 func _on_ant_kill_enemy(enemy_number: int) -> void:
 	var enemy:Node2D
@@ -92,3 +100,6 @@ func _on_ant_kill_enemy(enemy_number: int) -> void:
 			enemy = enemy2
 	enemy.hide()
 	pass # Replace with function body.
+
+func _on_enemy_ant_player_dies() -> void:
+	level_lost.emit()

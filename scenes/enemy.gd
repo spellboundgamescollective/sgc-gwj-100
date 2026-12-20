@@ -1,6 +1,7 @@
 extends Node2D
 
 signal enemy_interact(interaction:ENEMY_INTERACTIONS)
+signal ant_player_dies
 
 enum ENEMY_INTERACTIONS {
 	ENTER_DEATH,
@@ -39,3 +40,7 @@ func _on_aggro_box_body_exited(body: Node2D) -> void:
 	if(body is Player):
 		timer.stop()
 		timer.timeout
+
+
+func _on_projectile_path_ant_player_dies() -> void:
+	ant_player_dies.emit()

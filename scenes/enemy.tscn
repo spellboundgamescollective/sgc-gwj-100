@@ -188,4 +188,5 @@ wait_time = 1.5
 [connection signal="body_exited" from="KillBox" to="." method="_on_kill_box_body_exited"]
 [connection signal="body_entered" from="AggroBox" to="." method="_on_aggro_box_body_entered"]
 [connection signal="body_exited" from="AggroBox" to="." method="_on_aggro_box_body_exited"]
+[connection signal="ant_player_dies" from="ProjectilePath" to="." method="_on_projectile_path_ant_player_dies"]
 [connection signal="timeout" from="ProjectilePath/Timer" to="ProjectilePath" method="_on_timer_timeout"]
