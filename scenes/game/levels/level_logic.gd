@@ -34,7 +34,6 @@ func _ready() -> void:
 		ts_down.hide()
 		ts_up.hide()
 	
-	final_anim.play("final")
 	
 
 func _process(_delta:float) -> void:
