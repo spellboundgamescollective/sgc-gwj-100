@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://tq6nkncyebga"]
 
 [ext_resource type="Texture2D" uid="uid://bhmwhmdh43vtv" path="res://assets/animations/mantis_crumple/mantis_crumple.png" id="1_1ktl6"]
+[ext_resource type="Script" uid="uid://bghluho04ltyd" path="res://scenes/mantis.gd" id="1_boj57"]
 [ext_resource type="Texture2D" uid="uid://fsx8u307y5ha" path="res://assets/animations/mantis_lasers/mantis_lasers.png" id="2_boj57"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1ktl6"]
@@ -64,6 +65,30 @@ tracks/3/keys = {
 "update": 0,
 "values": [Rect2(448, 2, 458, 446)]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MantisSprite/LasersSprite:flip_h")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../MantisSprite/LasersSprite:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_boj57"]
 resource_name = "crumple"
@@ -95,7 +120,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_aix7u"]
 resource_name = "lasers"
-length = 0.26666668
+length = 0.4
 step = 0.016666668
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -130,7 +155,7 @@ tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.016666668, 0.033333335, 0.05, 0.06666667, 0.083333306, 0.1, 0.11666661, 0.13333334, 0.15, 0.16666661, 0.18333334, 0.2, 0.21666667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
+"update": 1,
 "values": [Vector2(0, 0), Vector2(0, 3), Vector2(-5, 8), Vector2(-7, 12), Vector2(-8, 15), Vector2(-12, 19), Vector2(-24, 25), Vector2(-30, 28), Vector2(-40, 40), Vector2(-48, 43), Vector2(-57, 49), Vector2(-68, 54), Vector2(-86, 62), Vector2(-98, 72)]
 }
 tracks/3/type = "value"
@@ -140,10 +165,22 @@ tracks/3/path = NodePath("../MantisSprite/LasersSprite:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.26666668),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.21666667, 0.36666667),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(-127, -108), Vector2(-491, 87)]
+"values": [Vector2(-127, -108), Vector2(-127, -108), Vector2(-254, 29)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MantisSprite/LasersSprite:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dnoo0"]
@@ -154,16 +191,18 @@ _data = {
 }
 
 [node name="Mantis" type="Area2D" unique_id=1547063427]
+script = ExtResource("1_boj57")
 
 [node name="MantisSprite" type="Sprite2D" parent="." unique_id=154760992]
 texture = SubResource("AtlasTexture_1ktl6")
 
 [node name="LasersSprite" type="Sprite2D" parent="MantisSprite" unique_id=1602832926]
+visible = false
 position = Vector2(-127, -108)
 texture = SubResource("AtlasTexture_m80j2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1791831578]
-position = Vector2(-4, -36)
+visible = false
 shape = SubResource("RectangleShape2D_m80j2")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=65251781]

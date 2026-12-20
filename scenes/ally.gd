@@ -4,8 +4,9 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
-  
+   
 @export var ally_number:int = 0
+@export var blend_position:float = 0.0
 
 #var prev_position:Array[Vector2] = [Vector2(0,0), Vector2(0,0), Vector2(0,0), Vector2(0,0), Vector2(0,0)]
 #var pos_diff:Array[Vector2] = [Vector2(0,0), Vector2(0,0), Vector2(0,0), Vector2(0,0), Vector2(0,0)]
@@ -20,10 +21,13 @@ var prev_pos_diff:Vector2
 
 func _ready() -> void:
 	anim_tree.active = true
+
+func _process(_delta:float) -> void:
+	anim_tree.set("parameters/move/blend_position", blend_position)
 	
 func _physics_process(_delta: float) -> void: 
 	pos_diff = global_position - prev_position
-	anim_tree.set("parameters/move/blend_position", signf(pos_diff.x))
+	blend_position = signf(pos_diff.x)
 
 	# If the current direction (pos_diff.x) is pointing to the right, flip the sprite
 	# If facing left, don't flip
@@ -48,7 +52,7 @@ func stop_animation() -> void:
 	
 func death_anim() -> void:
 	anim_player.play("death")
-	await anim_player.animation_finished
+	await anim_player.animation_finished	
 	
 func attack_anim() -> void:
 	anim_player.play("attack")

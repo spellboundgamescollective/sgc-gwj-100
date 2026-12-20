@@ -20,7 +20,10 @@
 [ext_resource type="PackedScene" uid="uid://tq6nkncyebga" path="res://scenes/mantis.tscn" id="17_jarh8"]
 [ext_resource type="Texture2D" uid="uid://g0v0go174lfw" path="res://assets/game_guillotine/Untitled_Artwork-3.png" id="18_s7la1"]
 [ext_resource type="Texture2D" uid="uid://bkj8lbgaosdv2" path="res://assets/game_guillotine/Untitled_Artwork-2.png" id="19_rtloh"]
+[ext_resource type="Script" uid="uid://m5r71pw61inw" path="res://scenes/game/levels/allies_final_scene.gd" id="19_vqp3m"]
+[ext_resource type="AudioStream" uid="uid://ba2lme2yojy6d" path="res://assets/sound_fx/Bug Crunch.wav" id="20_6ber2"]
 [ext_resource type="Texture2D" uid="uid://dxkard1g0ksjo" path="res://assets/game_guillotine/Untitled_Artwork-4.png" id="20_mnugn"]
+[ext_resource type="AudioStream" uid="uid://covmgb7i3mu6" path="res://assets/sound_fx/Bug Kill.wav" id="21_bfyhg"]
 [ext_resource type="Texture2D" uid="uid://b5hhdxc1vu5x6" path="res://assets/game_guillotine/rope.png" id="21_rtloh"]
 [ext_resource type="AudioStream" uid="uid://bkc77rgjtupq5" path="res://assets/sound_fx/Attack.wav" id="23_8dxj7"]
 [ext_resource type="Script" uid="uid://csgdcpfjtnaaa" path="res://addons/UniversalFade/Fade.gd" id="24_6ni86"]
@@ -87,19 +90,91 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("../CageNodes/Cage1/Ally2:position")
+tracks/4/path = NodePath("AlliesFinalScene:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [Vector2(1149, 363)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Mantis:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("AlliesFinalScene/Ally3:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-233, -25)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("AlliesFinalScene/Ally1:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-154, -15)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("AlliesFinalScene/Ally2:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-89, -14)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("AlliesFinalScene/Ally4:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(313, -117)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("AlliesFinalScene/Ally5:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(33, -24)]
 }
 
 [sub_resource type="Animation" id="Animation_s7la1"]
 resource_name = "final"
-length = 6.0833335
+length = 24.916666
 step = 0.083333336
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -120,10 +195,10 @@ tracks/1/path = NodePath("../Ant:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.16666667, 2, 4.0833335),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0.16666667, 2, 4.0833335, 5.5, 6.0833335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(4457, -7681), Vector2(4457, -7681), Vector2(3776, -7687)]
+"values": [Vector2(4457, -7681), Vector2(4457, -7681), Vector2(3776, -7687), Vector2(3776, -7687), Vector2(3711, -7881)]
 }
 tracks/2/type = "method"
 tracks/2/imported = false
@@ -161,11 +236,26 @@ tracks/4/path = NodePath("../Ant")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 8.083333, 9.666667, 11.25, 12.666667, 14),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "values": [{
 "args": [false],
 "method": &"set_physics_process"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
 }]
 }
 tracks/5/type = "value"
@@ -183,41 +273,376 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("../CageNodes/Cage1/Ally2:position")
+tracks/6/path = NodePath("AlliesFinalScene:position")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0.16666667, 2, 4.0833335),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(2, 4.0833335, 5.4166665, 6.0833335),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(3236, -7624), Vector2(3236, -7624), Vector2(2520, -7601)]
+"values": [Vector2(1149, 363), Vector2(472, 368), Vector2(472, 368), Vector2(404, 168)]
 }
-tracks/7/type = "value"
+tracks/7/type = "method"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("../CageNodes/Cage2/Ally2:position")
+tracks/7/path = NodePath("AlliesFinalScene")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
-"update": 0,
-"values": []
+"times": PackedFloat32Array(0.16666667, 2, 4.0833335, 5.9166665, 7.6666665),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"turn_off_group_physics"
+}, {
+"args": [1.0],
+"method": &"set_group_blend_position"
+}, {
+"args": [0.0],
+"method": &"set_group_blend_position"
+}, {
+"args": [1.0],
+"method": &"set_group_blend_position"
+}, {
+"args": [0.0],
+"method": &"set_group_blend_position"
+}]
 }
-tracks/8/type = "method"
+tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("../CageNodes/Cage1/Ally2")
+tracks/8/path = NodePath("Mantis:scale")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.083333336),
+"times": PackedFloat32Array(5.1666665, 7.5833335, 9.25, 10.916667, 12.583334, 13.833333, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-1, 1), Vector2(1, 1), Vector2(-1, 1), Vector2(1, 1), Vector2(-1, 1), Vector2(1, 1), Vector2(-1, 1)]
+}
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Mantis")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(5.5),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [null, true],
-"method": &"reparent"
+"args": ["lasers"],
+"method": &"play_anim"
 }]
 }
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("AlliesFinalScene/Ally1:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 5.9166665, 7.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-46, -138), Vector2(-46, -138), Vector2(-154, -15)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("AlliesFinalScene/Ally2:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(-0.083333336, 0, 5.9166665, 7.666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(161, -136), Vector2(161, -136), Vector2(-89, -14)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("AlliesFinalScene/Ally3:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 5.9166665, 7.666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(148, 71), Vector2(148, 71), Vector2(-233, -25)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("AlliesFinalScene/Ally4:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 5.9166665, 7.5833335),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(313, -117), Vector2(313, -117), Vector2(13, -74)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("AlliesFinalScene/Ally5:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 5.9166665, 7.75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(341, 70), Vector2(341, 70), Vector2(33, -24)]
+}
+tracks/15/type = "method"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("AlliesFinalScene/Ally1")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(7.75, 8.833333, 9.833333, 10.916667, 12.083333, 13.166667, 14.25, 15.333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}]
+}
+tracks/16/type = "method"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("AlliesFinalScene/Ally2")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(7.8333335, 9.166667, 10.25, 11.416667, 12.833333, 13.583333, 14.5, 15.166667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}]
+}
+tracks/17/type = "method"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("AlliesFinalScene/Ally3")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(8, 8.916667, 10, 11, 12.166667, 13.083333, 14, 15.333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}]
+}
+tracks/18/type = "method"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("AlliesFinalScene/Ally4")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(8, 9, 10.416667, 11.333333, 12.333333, 12.75, 14.083333, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}]
+}
+tracks/19/type = "method"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("AlliesFinalScene/Ally5")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(8.250001, 9.083333, 10.083333, 11.166667, 12.166667, 13.083333, 14.083333, 15.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}, {
+"args": [],
+"method": &"attack_anim"
+}]
+}
+tracks/20/type = "audio"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("../AudioStreamPlayer")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"clips": [{
+"end_offset": 1.493193,
+"start_offset": 0.0,
+"stream": ExtResource("23_8dxj7")
+}, {
+"end_offset": 1.493193,
+"start_offset": 0.0,
+"stream": ExtResource("23_8dxj7")
+}, {
+"end_offset": 1.493193,
+"start_offset": 0.0,
+"stream": ExtResource("23_8dxj7")
+}, {
+"end_offset": 1.493193,
+"start_offset": 0.0,
+"stream": ExtResource("23_8dxj7")
+}, {
+"end_offset": 1.493193,
+"start_offset": 0.0,
+"stream": ExtResource("23_8dxj7")
+}, {
+"end_offset": 1.493193,
+"start_offset": 0.0,
+"stream": ExtResource("23_8dxj7")
+}, {
+"end_offset": 1.493193,
+"start_offset": 0.0,
+"stream": ExtResource("23_8dxj7")
+}, {
+"end_offset": 1.493193,
+"start_offset": 0.0,
+"stream": ExtResource("23_8dxj7")
+}],
+"times": PackedFloat32Array(8.333333, 9.333333, 10.333333, 11.333333, 12.333333, 13.333333, 14.333333, 15.333333)
+}
+tracks/20/use_blend = true
+tracks/21/type = "audio"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("../AudioStreamPlayer")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"clips": [{
+"end_offset": 1.0009964,
+"start_offset": 0.0,
+"stream": ExtResource("20_6ber2")
+}, {
+"end_offset": 1.0009964,
+"start_offset": 0.0,
+"stream": ExtResource("20_6ber2")
+}, {
+"end_offset": 1.0009964,
+"start_offset": 0.0,
+"stream": ExtResource("20_6ber2")
+}, {
+"end_offset": 0.8605383,
+"start_offset": 0.0,
+"stream": ExtResource("20_6ber2")
+}, {
+"end_offset": 0.2106871,
+"start_offset": 0.0,
+"stream": ExtResource("21_bfyhg")
+}],
+"times": PackedFloat32Array(11.666667, 12.666667, 13.666667, 14.666667, 15.5)
+}
+tracks/21/use_blend = true
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_rtloh"]
 _data = {
@@ -400,7 +825,7 @@ position = Vector2(3309, -8048)
 
 [node name="FinalSceneBackground" type="Sprite2D" parent="FinalScene" unique_id=1927623406]
 z_index = -6
-position = Vector2(-4, 0)
+position = Vector2(-4, -3)
 texture = ExtResource("16_jarh8")
 
 [node name="Mantis" parent="FinalScene" unique_id=1547063427 instance=ExtResource("17_jarh8")]
@@ -409,7 +834,24 @@ position = Vector2(317, 25)
 [node name="FinalSceneAnimationPlayer" type="AnimationPlayer" parent="FinalScene" unique_id=463287977]
 libraries/ = SubResource("AnimationLibrary_rtloh")
 
-[node name="Ants" type="Node2D" parent="FinalScene" unique_id=279309824]
+[node name="AlliesFinalScene" type="Node2D" parent="FinalScene" unique_id=279309824]
+position = Vector2(1149, 363)
+script = ExtResource("19_vqp3m")
+
+[node name="Ally1" parent="FinalScene/AlliesFinalScene" unique_id=683249838 instance=ExtResource("6_uquup")]
+position = Vector2(-154, -15)
+
+[node name="Ally2" parent="FinalScene/AlliesFinalScene" unique_id=1579598800 instance=ExtResource("6_uquup")]
+position = Vector2(-89, -14)
+
+[node name="Ally3" parent="FinalScene/AlliesFinalScene" unique_id=1225843173 instance=ExtResource("6_uquup")]
+position = Vector2(-233, -25)
+
+[node name="Ally4" parent="FinalScene/AlliesFinalScene" unique_id=464708505 instance=ExtResource("6_uquup")]
+position = Vector2(313, -117)
+
+[node name="Ally5" parent="FinalScene/AlliesFinalScene" unique_id=1104094578 instance=ExtResource("6_uquup")]
+position = Vector2(33, -24)
 
 [node name="Guillotine" type="Node2D" parent="FinalScene" unique_id=543758986]
 position = Vector2(-1202, -40)
@@ -445,18 +887,9 @@ metadata/_custom_type_script = "uid://csgdcpfjtnaaa"
 [connection signal="kill_enemy" from="Ant" to="." method="_on_ant_kill_enemy"]
 [connection signal="player_dies" from="Ant" to="." method="_on_ant_player_dies"]
 [connection signal="body_exited" from="CageNodes/Cage1" to="Ant" method="_on_cage_body_exited"]
-[connection signal="cage_entered" from="CageNodes/Cage1" to="Ant" method="_on_cage_entered"]
 [connection signal="body_exited" from="CageNodes/Cage2" to="Ant" method="_on_cage_body_exited"]
-[connection signal="cage_entered" from="CageNodes/Cage2" to="Ant" method="_on_cage_entered"]
 [connection signal="body_exited" from="CageNodes/Cage3" to="Ant" method="_on_cage_body_exited"]
-[connection signal="cage_entered" from="CageNodes/Cage3" to="Ant" method="_on_cage_entered"]
 [connection signal="body_exited" from="CageNodes/Cage4" to="Ant" method="_on_cage_body_exited"]
-[connection signal="cage_entered" from="CageNodes/Cage4" to="Ant" method="_on_cage_entered"]
 [connection signal="body_exited" from="CageNodes/Cage5" to="Ant" method="_on_cage_body_exited"]
-[connection signal="cage_entered" from="CageNodes/Cage5" to="Ant" method="_on_cage_entered"]
 [connection signal="ant_player_dies" from="EnemyNodes/Enemy1" to="." method="_on_enemy_ant_player_dies"]
-[connection signal="player_enters_interact_box" from="EnemyNodes/Enemy1" to="Ant" method="_on_enemy_interact"]
-[connection signal="player_leaves_interact_box" from="EnemyNodes/Enemy1" to="Ant" method="_on_player_leaves_interact_box"]
 [connection signal="ant_player_dies" from="EnemyNodes/Enemy2" to="." method="_on_enemy_ant_player_dies"]
-[connection signal="player_enters_interact_box" from="EnemyNodes/Enemy2" to="Ant" method="_on_enemy_interact"]
-[connection signal="player_leaves_interact_box" from="EnemyNodes/Enemy2" to="Ant" method="_on_player_leaves_interact_box"]
