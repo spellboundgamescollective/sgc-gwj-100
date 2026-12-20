@@ -4,11 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://c41siw87q6hcd" path="res://assets/animations/beetle_spray/beetle_spray.png" id="2_md0e3"]
 [ext_resource type="Script" uid="uid://insl6yjgodi7" path="res://scenes/projectile_path.gd" id="3_4ra3w"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8tegq"]
-size = Vector2(104.9754, 428.5)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7p1mj"]
-size = Vector2(169, 430)
+size = Vector2(247, 163)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ra3w"]
 atlas = ExtResource("2_md0e3")
@@ -147,15 +144,10 @@ point_count = 4
 [node name="Enemy" type="Node2D" unique_id=1662626525]
 script = ExtResource("1_7p1mj")
 
-[node name="DeathBox" type="Area2D" parent="." unique_id=174228443]
+[node name="InteractBox" type="Area2D" parent="." unique_id=1924794868]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathBox" unique_id=809027760]
-shape = SubResource("RectangleShape2D_8tegq")
-
-[node name="KillBox" type="Area2D" parent="." unique_id=1924794868]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="KillBox" unique_id=377966419]
-position = Vector2(-32, 0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractBox" unique_id=377966419]
+position = Vector2(-10.5, 133.5)
 shape = SubResource("RectangleShape2D_7p1mj")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=185077698]
@@ -182,10 +174,8 @@ script = ExtResource("3_4ra3w")
 [node name="Timer" type="Timer" parent="ProjectilePath" unique_id=239847482]
 wait_time = 1.5
 
-[connection signal="body_entered" from="DeathBox" to="." method="_on_death_box_body_entered"]
-[connection signal="body_exited" from="DeathBox" to="." method="_on_death_box_body_exited"]
-[connection signal="body_entered" from="KillBox" to="." method="_on_kill_box_body_entered"]
-[connection signal="body_exited" from="KillBox" to="." method="_on_kill_box_body_exited"]
+[connection signal="body_entered" from="InteractBox" to="." method="_on_interact_box_body_entered"]
+[connection signal="body_exited" from="InteractBox" to="." method="_on_interact_box_body_exited"]
 [connection signal="body_entered" from="AggroBox" to="." method="_on_aggro_box_body_entered"]
 [connection signal="body_exited" from="AggroBox" to="." method="_on_aggro_box_body_exited"]
 [connection signal="ant_player_dies" from="ProjectilePath" to="." method="_on_projectile_path_ant_player_dies"]

@@ -1,5 +1,8 @@
+class_name Cage
+
 extends Area2D
 
+signal cage_entered(ally:Ally)
 
 @onready var label:Label = $Label
 @onready var anim:AnimationPlayer = $AnimationPlayer
@@ -21,12 +24,12 @@ func _process(_delta: float) -> void:
 			allyAudio.play()
 	pass
 
-
 func _on_body_entered(body: Node2D) -> void:
 	if (body is Player):
 		label.show()
 		anim.play("label_show")
 		is_occupied = true
+		cage_entered.emit(self)
 		pass
 
 func _on_body_exited(body: Node2D) -> void:

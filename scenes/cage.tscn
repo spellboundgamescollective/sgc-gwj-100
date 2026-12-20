@@ -10,6 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://c4psescphspwr" path="res://assets/sound_fx/Celeb E.wav" id="8_1krpw"]
 [ext_resource type="AudioStream" uid="uid://byn55gffxx4v0" path="res://assets/sound_fx/Celeb F.wav" id="9_aer8b"]
 [ext_resource type="AudioStream" uid="uid://iahf88qsxb52" path="res://assets/sound_fx/Celeb G.wav" id="10_qymfo"]
+[ext_resource type="PackedScene" uid="uid://cf7r8r6n7hns8" path="res://scenes/ally.tscn" id="11_p6q3i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m80j2"]
 size = Vector2(800, 581)
@@ -117,6 +118,8 @@ stream = ExtResource("3_uihcc")
 [node name="AllyAudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=798150195]
 stream = SubResource("AudioStreamRandomizer_442uc")
 volume_db = 2.13
+
+[node name="Ally" parent="." unique_id=1864430948 instance=ExtResource("11_p6q3i")]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

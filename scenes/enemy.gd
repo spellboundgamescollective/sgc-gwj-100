@@ -1,8 +1,8 @@
 class_name Enemy
 extends Node2D
 
-
-signal enemy_interact(interaction:ENEMY_INTERACTIONS)
+signal player_enters_interact_box(enemy:Enemy)
+signal player_leaves_interact_box
 signal ant_player_dies
 
 enum ENEMY_INTERACTIONS {
@@ -24,19 +24,19 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 
-func _on_death_box_body_entered(body: Node2D) -> void:
-	if(body is Player):
-		enemy_interact.emit(ENEMY_INTERACTIONS.ENTER_DEATH)
 
-func _on_kill_box_body_entered(body: Node2D) -> void:
-	if(body is Player):
-		if()
-		
-		enemy_interact.emit(ENEMY_INTERACTIONS.ENTER_KILL)
 
-func _on_kill_box_body_exited(body: Node2D) -> void:
-	if(body is Player):
-		enemy_interact.emit(ENEMY_INTERACTIONS.EXIT_KILL)
+#func _on_death_box_body_entered(body: Node2D) -> void:
+#	if(body is Player):
+#		enemy_interact.emit(ENEMY_INTERACTIONS.ENTER_DEATH)
+
+#func _on_kill_box_body_entered(body: Node2D) -> void:
+#	if(body is Player):
+#		enemy_interact.emit(ENEMY_INTERACTIONS.ENTER_KILL)
+
+#func _on_kill_box_body_exited(body: Node2D) -> void:
+#	if(body is Player):
+#		enemy_interact.emit(ENEMY_INTERACTIONS.EXIT_KILL)
 
 func _on_aggro_box_body_entered(body: Node2D) -> void:
 	if(body is Player):
@@ -50,3 +50,13 @@ func _on_aggro_box_body_exited(body: Node2D) -> void:
 
 func _on_projectile_path_ant_player_dies() -> void:
 	ant_player_dies.emit()
+
+
+func _on_interact_box_body_entered(body: Node2D) -> void:
+	if(body is Player):
+		player_enters_interact_box.emit(self)
+
+
+func _on_interact_box_body_exited(body: Node2D) -> void:
+	if(body is Player):
+		player_leaves_interact_box.emit()

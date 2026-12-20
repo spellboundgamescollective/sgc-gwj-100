@@ -9,8 +9,8 @@ const TPS = 60 # Ticks per second in _physics_process()
 @export var ally_speed:float = 300
 @export var allies:Array[Ally] = []
 @export var enemies:Array[Enemy] = []
+@export var player_buffer:Array[Vector2] = []
 
-var player_buffer:Array[Vector2] = []
 var cages:Array[StringName] = ["cage1", "cage2"]
 var tick_spacing:int = roundi(TPS*spacing)
 var counter:int = 0
@@ -20,13 +20,6 @@ var counter:int = 0
 @onready var ts_down:TouchScreenButton = $Ant/TouchScreenDown
 @onready var ts_up:TouchScreenButton = $Ant/TouchScreenUp
 @onready var player:Player = $Ant
-@onready var ally1:CharacterBody2D = $CageNodes/Cage1/Ally1
-@onready var ally2:CharacterBody2D = $CageNodes/Cage2/Ally2
-@onready var ally3:CharacterBody2D = $CageNodes/Cage3/Ally3
-@onready var ally4:CharacterBody2D = $CageNodes/Cage4/Ally4
-@onready var ally5:CharacterBody2D = $CageNodes/Cage5/Ally5
-@onready var enemy1:Enemy = $EnemyNodes/Enemy1
-@onready var enemy2:Enemy = $EnemyNodes/Enemy2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -44,15 +37,14 @@ func _physics_process(_delta:float) -> void:
 		for i:int in range(allies.size()):
 		
 			# Determine where the player was "spacing" seconds ago
-			var ally_current:Ally = allies[i]
 			var target:Vector2 = player_buffer[(i + 1) * tick_spacing]
 			
 			if target == player.global_position:
 				var tween:Tween = create_tween()
-				tween.tween_property(ally_current, "global_position", target - Vector2(50*(i+1), 0), 0.2)
-				ally_current.stop_animation()
+				tween.tween_property(allies[i], "global_position", target - Vector2(50*(i+1), 0), 0.2)
+				allies[i].stop_animation()
 			else:
-				ally_current.global_position = target
+				allies[i].global_position = target
 			
 
 	# First in, first out
@@ -67,41 +59,18 @@ func _on_projectile_one_path_ant_player_dies() -> void:
 	level_lost.emit()
 	pass # Replace with function body.
 
-func _on_ant_attach_ally(ally_number: int) -> void:
-	var ally:CharacterBody2D
-	match ally_number:
-		0:
-			return
-		1:
-			ally = ally1
-		2:
-			ally = ally2
-		3:
-			ally = ally3
-		4:
-			ally = ally4
-		5:
-			ally = ally5
+func _on_ant_attach_ally(ally: Ally) -> void:
 	if !allies.has(ally):
 		allies.push_back(ally)
+		GameStateService.save_game_state("res://resources/game_state")
 	pass # Replace with function body.
 
 func _on_ant_kill_enemy(enemy:Enemy) -> void:
-	var enemy:Enemy = get_node("EnemyNodes/Enemy" + str(enemy_number))
-	
+	if !enemies.has(enemy):
+		var enemy_copy:Enemy = enemy.duplicate()
+		enemies.push_back(enemy_copy)
 			
-	match enemy_number:
-		0:
-			return
-		1:
-			if(allies.size() == 1):
-				enemy = enemy1
-			else:
-				return
-		2:
-			enemy = enemy2
-	
-	enemy.hide()
+	enemy.queue_free()
 	pass # Replace with function body.
 
 func _on_enemy_ant_player_dies() -> void:

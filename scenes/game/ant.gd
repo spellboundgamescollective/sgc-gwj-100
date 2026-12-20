@@ -2,16 +2,19 @@ class_name Player
 extends CharacterBody2D
 
 signal player_dies
-signal attach_ally(ally_number:int)
+signal attach_ally(ally_number:Ally)
 signal kill_enemy(enemy:Enemy)
+
 const SPEED = 500.0
 const JUMP_VELOCITY = -1250
+
 var coyote_frames:float = 30.0
 var coyote:bool = false
 var last_floor:bool = false
 var jumping:bool = false
-var in_cage:int = 0
-var can_kill:int = 0
+var in_cage:Cage = null # Which cage the player is in
+var can_kill:Enemy = null # Which enemy the player can kill
+var killer_enemy:Enemy = Enemy.new()
 var last_direction:float
 var num_allies:int = 0
 @export var coyote_time:float = 0.1
@@ -28,13 +31,15 @@ var dead:bool = false
 
 func _ready() -> void:
 	anim_tree.active = true
+	killer_enemy.toughness = -1
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
-		if (in_cage != 0):
-			attach_ally.emit(in_cage)
-			num_allies = num_allies + 1
-		if (can_kill != 0):
+		if (in_cage != null):
+			attach_ally.emit(in_cage.get_node("Ally"))
+		if (can_kill != null):
+			if(can_kill.toughness < 0):
+				player_dies.emit()
 			kill_enemy.emit(can_kill)
 		pass # make bug follow
 
@@ -89,48 +94,22 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		player_dies.emit()
 	pass # Replace with function body.
 
-func _on_cage_body_entered(body: Node2D, extra_arg_0: int) -> void:
-	if (body is Player):
-		in_cage = extra_arg_0
+#func _on_cage_body_entered(body: Node2D, extra_arg_0: int) -> void:
+#	if (body is Player):
+#		in_cage = extra_arg_0
 
 func _on_cage_body_exited(body: Node2D) -> void:
 	if (body is Player):
-		in_cage = 0
+		in_cage = null
 
-enum ENEMY_INTERACTIONS {
-	ENTER_DEATH,
-	ENTER_KILL,
-	EXIT_KILL
-}
+func _on_cage_entered(cage:Cage) -> void:
+	in_cage = cage
 
-#func _on_enemy_1_enemy_interact(interaction: int) -> void:
-#	match interaction:
-#		ENEMY_INTERACTIONS.ENTER_DEATH:
-#			dead = true
-#		ENEMY_INTERACTIONS.ENTER_KILL:
-#			can_kill = 1
-#		ENEMY_INTERACTIONS.EXIT_KILL:
-#			can_kill = 0
-#	pass # Replace with function body.
+func _on_enemy_interact(enemy: Enemy) -> void:
+	if num_allies >= enemy.toughness:
+		can_kill = enemy
+	else:
+		can_kill = killer_enemy
 
-
-#func _on_enemy_2_enemy_interact(interaction: int) -> void:
-#	match interaction:
-#		ENEMY_INTERACTIONS.ENTER_DEATH:
-#			dead = true
-#		ENEMY_INTERACTIONS.ENTER_KILL:
-#			can_kill = 2
-#		ENEMY_INTERACTIONS.EXIT_KILL:
-#			can_kill = 0
-
-func _on_enemy_enemy_interact(interaction: int, extra_arg_0: int) -> void:
-	match interaction:
-		ENEMY_INTERACTIONS.ENTER_DEATH:
-			dead = true
-		ENEMY_INTERACTIONS.ENTER_KILL:
-			can_kill = extra_arg_0 
-		ENEMY_INTERACTIONS.EXIT_KILL:
-			can_kill = 0
-		
-
-	
+func _on_player_leaves_interact_box() -> void:
+	can_kill = null
