@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/Hover.mp3-864e4f85162c03a862f9c681eb3eb71f.mp
 [params]
 
 loop=false
-loop_offset=0
-bpm=0
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

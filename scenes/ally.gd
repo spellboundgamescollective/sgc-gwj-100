@@ -49,3 +49,7 @@ func stop_animation() -> void:
 func death_anim() -> void:
 	anim_player.play("death")
 	await anim_player.animation_finished
+	
+func attack_anim() -> void:
+	anim_player.play("attack")
+	await anim_player.animation_finished

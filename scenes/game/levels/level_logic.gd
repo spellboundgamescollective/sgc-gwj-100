@@ -22,6 +22,7 @@ var counter:int = 0
 @onready var ts_up:TouchScreenButton = $Ant/TouchScreenUp
 @onready var player:Player = $Ant
 @onready var game_anim:AnimationPlayer = $GameAnimations
+@onready var final_anim:AnimationPlayer = $FinalScene/FinalSceneAnimationPlayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -30,10 +31,14 @@ func _ready() -> void:
 		ts_right.hide()
 		ts_down.hide()
 		ts_up.hide()
+	
+	final_anim.play("final")
+	
 
 func _process(_delta:float) -> void:
-	if Input.is_action_pressed("interact"):
-		game_anim.play("collective_attack")
+	pass
+	#if Input.is_action_pressed("interact"):
+		#game_anim.play("collective_attack")
 		
 
 func _physics_process(_delta:float) -> void:
@@ -77,7 +82,8 @@ func _on_ant_kill_enemy(enemy:Enemy) -> void:
 	if !enemies.has(enemy):
 		var enemy_copy:Enemy = enemy.duplicate()
 		enemies.push_back(enemy_copy)
-			
+		game_anim.play("collective_attack")
+		await game_anim.animation_finished
 	enemy.queue_free()
 	pass # Replace with function body.
 

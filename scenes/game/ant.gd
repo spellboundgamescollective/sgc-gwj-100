@@ -14,11 +14,12 @@ var last_floor:bool = false
 var jumping:bool = false
 var in_cage:Cage = null # Which cage the player is in
 var can_kill:Enemy = null # Which enemy the player can kill
-var killer_enemy:Enemy = Enemy.new()
+var killer_enemy:Enemy = Enemy.new() 
 var last_direction:float
 var num_allies:int = 0
 @export var coyote_time:float = 0.1
 @export var jump_buffer_time:float = 0.1
+@export var blend_position:float = 0.0
 
 var _coyote_timer:float = 0.0
 var _jump_buffer_timer:float = 0.0
@@ -43,8 +44,8 @@ func _process(_delta: float) -> void:
 				await anim_player.animation_finished
 				player_dies.emit()
 			kill_enemy.emit(can_kill)
-			
-		pass # make bug follow
+	
+	anim_tree.set("parameters/move/blend_position", blend_position)
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -69,7 +70,7 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction:float = Input.get_axis("left", "right")
-	anim_tree.set("parameters/move/blend_position", direction)
+	blend_position = direction
 	if direction:
 		velocity.x = direction * SPEED
 	else:
@@ -87,7 +88,7 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
-	last_direction = direction	
+	last_direction = direction
 	
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if (body is Player):
@@ -124,3 +125,7 @@ func death_anim() -> void:
 	anim_player.play("death")
 	await anim_player.animation_finished
 	sprite.texture = load("res://assets/animations/main_character_death/Untitled_Artwork-8.png")
+
+func run_anim() -> void:
+	anim_player.play("running")
+	
