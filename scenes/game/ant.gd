@@ -26,6 +26,7 @@ var dead:bool = false
 
 @onready var anim_tree:AnimationTree = $AnimationTree
 @onready var sprite:Sprite2D = $Sprite
+@onready var anim_player:AnimationPlayer = $AnimationPlayer
 
 @onready var state_machine:AnimationNodeStateMachinePlayback = $AnimationTree.get("parameters/playback")
 func _ready() -> void:
@@ -35,11 +36,14 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		if (in_cage != null):
-			attach_ally.emit(in_cage.get_node("Ally"))
+			attach_ally.emit(in_cage.get_node("Ally2"))
 		if (can_kill != null):
 			if(can_kill.toughness < 0):
+				anim_player.play("death")
+				await anim_player.animation_finished
 				player_dies.emit()
 			kill_enemy.emit(can_kill)
+			
 		pass # make bug follow
 
 func _physics_process(delta: float) -> void:
@@ -112,3 +116,11 @@ func _on_enemy_interact(enemy: Enemy) -> void:
 
 func _on_player_leaves_interact_box() -> void:
 	can_kill = null
+	
+func attack_anim() -> void:
+	anim_player.play("attack")
+	
+func death_anim() -> void:
+	anim_player.play("death")
+	await anim_player.animation_finished
+	sprite.texture = load("res://assets/animations/main_character_death/Untitled_Artwork-8.png")

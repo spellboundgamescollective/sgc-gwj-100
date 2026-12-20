@@ -45,3 +45,7 @@ func _physics_process(_delta: float) -> void:
 	
 func stop_animation() -> void:
 	pos_diff = Vector2(0,0)	
+	
+func death_anim() -> void:
+	anim_player.play("death")
+	await anim_player.animation_finished

@@ -11,6 +11,7 @@ const TPS = 60 # Ticks per second in _physics_process()
 @export var enemies:Array[Enemy] = []
 @export var player_buffer:Array[Vector2] = []
 
+
 var cages:Array[StringName] = ["cage1", "cage2"]
 var tick_spacing:int = roundi(TPS*spacing)
 var counter:int = 0
@@ -20,6 +21,7 @@ var counter:int = 0
 @onready var ts_down:TouchScreenButton = $Ant/TouchScreenDown
 @onready var ts_up:TouchScreenButton = $Ant/TouchScreenUp
 @onready var player:Player = $Ant
+@onready var game_anim:AnimationPlayer = $GameAnimations
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -29,9 +31,14 @@ func _ready() -> void:
 		ts_down.hide()
 		ts_up.hide()
 
+func _process(_delta:float) -> void:
+	if Input.is_action_pressed("interact"):
+		game_anim.play("collective_attack")
+		
+
 func _physics_process(_delta:float) -> void:
 	player_buffer.push_front(player.global_position)# Add player global position to buffer
-
+ 
 	# We need to determine when the ally is in the same location as the player
 	if player_buffer.size() > allies.size() * tick_spacing and allies.size() > 0:
 		for i:int in range(allies.size()):
@@ -52,10 +59,12 @@ func _physics_process(_delta:float) -> void:
 		player_buffer.pop_back()
 		
 func _on_ant_player_dies() -> void:
+	await player.death_anim()
 	level_lost.emit()
 	pass # Replace with function body.
 
 func _on_projectile_one_path_ant_player_dies() -> void:
+	await player.death_anim()
 	level_lost.emit()
 	pass # Replace with function body.
 
@@ -73,4 +82,8 @@ func _on_ant_kill_enemy(enemy:Enemy) -> void:
 	pass # Replace with function body.
 
 func _on_enemy_ant_player_dies() -> void:
+	for ally in allies:
+		ally.death_anim()
+	await player.death_anim()
+	await get_tree().create_timer(0.2).timeout
 	level_lost.emit()

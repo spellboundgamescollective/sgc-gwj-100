@@ -49,11 +49,46 @@ tracks/2/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimTree:active")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 
 [sub_resource type="Animation" id="Animation_lwk5t"]
 resource_name = "attack"
-length = 0.3
-loop_mode = 1
+length = 0.33333334
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -61,10 +96,10 @@ tracks/0/path = NodePath("Sprite:offset")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.033333335, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [Vector2(0, 0), Vector2(-1, -1), Vector2(-2.5, -1), Vector2(-8.5, -1), Vector2(-12.5, -1), Vector2(-17.5, -1), Vector2(-16, -1)]
+"values": [Vector2(0, 0), Vector2(-1, -1), Vector2(-2.5, -1), Vector2(-8.5, -1), Vector2(-12.5, -1), Vector2(-17.5, -1), Vector2(-16, -1), Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -73,10 +108,10 @@ tracks/1/path = NodePath("Sprite:texture:region")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.099999994, 0.13333334, 0.16666669, 0.19999999, 0.23333335, 0.26666668, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.099999994, 0.13333334, 0.16666669, 0.19999999, 0.23333335, 0.26666668, 0.3, 0.33333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [Rect2(2, 2, 85, 147), Rect2(92, 2, 83, 145), Rect2(180, 2, 83, 145), Rect2(268, 2, 83, 145), Rect2(356, 2, 83, 145), Rect2(445, 2, 86, 145), Rect2(537, 2, 98, 145), Rect2(641, 2, 106, 145), Rect2(753, 2, 116, 145), Rect2(874, 2, 113, 145)]
+"values": [Rect2(2, 2, 85, 147), Rect2(92, 2, 83, 145), Rect2(180, 2, 83, 145), Rect2(268, 2, 83, 145), Rect2(356, 2, 83, 145), Rect2(445, 2, 86, 145), Rect2(537, 2, 98, 145), Rect2(641, 2, 106, 145), Rect2(753, 2, 116, 145), Rect2(874, 2, 113, 145), Rect2(2, 2, 85, 147)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -89,6 +124,18 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [ExtResource("2_lwk5t")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimTree:active")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
 }
 
 [sub_resource type="Animation" id="Animation_ouaj8"]
@@ -118,6 +165,30 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [Rect2(50, 473, 84, 145), Rect2(505, 252, 68, 143), Rect2(281, 256, 84, 141), Rect2(43, 267, 117, 123), Rect2(474, 79, 140, 84), Rect2(261, 90, 145, 84), Rect2(55, 101, 140, 82)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(9.999997, 46.000004)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.36128315]
 }
 
 [sub_resource type="Animation" id="Animation_lolj1"]

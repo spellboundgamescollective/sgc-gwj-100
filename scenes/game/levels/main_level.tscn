@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bpslh2vrpibv2" path="res://scenes/cage.tscn" id="5_1j67l"]
 [ext_resource type="Texture2D" uid="uid://tphll0qnvpdc" path="res://assets/ui/02_Left_Pressed.png" id="5_5u78p"]
 [ext_resource type="Texture2D" uid="uid://0453mnsxuowr" path="res://assets/ui/Shoot.png" id="6_jarh8"]
+[ext_resource type="PackedScene" uid="uid://cf7r8r6n7hns8" path="res://scenes/ally.tscn" id="6_uquup"]
 [ext_resource type="Texture2D" uid="uid://ch4opbngfsr8" path="res://assets/ui/Shoot_Pressed.png" id="7_xsgoi"]
 [ext_resource type="Texture2D" uid="uid://cnl0rqbcjdb5" path="res://assets/ui/03_Right.png" id="8_lhnki"]
 [ext_resource type="Texture2D" uid="uid://cpisb3762pssv" path="res://assets/ui/04_Right_Pressed.png" id="9_s7la1"]
@@ -20,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://g0v0go174lfw" path="res://assets/game_guillotine/Untitled_Artwork-3.png" id="18_s7la1"]
 [ext_resource type="Texture2D" uid="uid://bkj8lbgaosdv2" path="res://assets/game_guillotine/Untitled_Artwork-2.png" id="19_rtloh"]
 [ext_resource type="Texture2D" uid="uid://dxkard1g0ksjo" path="res://assets/game_guillotine/Untitled_Artwork-4.png" id="20_mnugn"]
+[ext_resource type="Texture2D" uid="uid://b5hhdxc1vu5x6" path="res://assets/game_guillotine/rope.png" id="21_rtloh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1j67l"]
 texture = ExtResource("4_6udff")
@@ -30,12 +32,64 @@ texture_region_size = Vector2i(1920, 1080)
 tile_size = Vector2i(1920, 1080)
 sources/0 = SubResource("TileSetAtlasSource_1j67l")
 
+[sub_resource type="Animation" id="Animation_mnugn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Guillotine:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
 [sub_resource type="Animation" id="Animation_s7la1"]
 resource_name = "final"
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Guillotine:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_rtloh"]
 _data = {
+&"RESET": SubResource("Animation_mnugn"),
 &"final": SubResource("Animation_s7la1")
+}
+
+[sub_resource type="Animation" id="Animation_rtloh"]
+resource_name = "collective_attack"
+length = 0.2
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ant")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"attack"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mnugn"]
+_data = {
+&"collective_attack": SubResource("Animation_rtloh")
 }
 
 [node name="MainLevel" type="Node2D" unique_id=1098087510]
@@ -53,8 +107,6 @@ metadata/_edit_lock_ = true
 
 [node name="Ant" parent="." unique_id=23168265 instance=ExtResource("2_6614m")]
 position = Vector2(9, -82)
-coyote_time = 0.1
-jump_buffer_time = 0.1
 
 [node name="Camera2D" type="Camera2D" parent="Ant" unique_id=735158519]
 
@@ -107,17 +159,27 @@ position = Vector2(731, -146)
 [node name="Cage1" parent="CageNodes" unique_id=937713826 instance=ExtResource("5_1j67l")]
 position = Vector2(641, -2)
 
+[node name="Ally2" parent="CageNodes/Cage1" unique_id=1864430948 instance=ExtResource("6_uquup")]
+
 [node name="Cage2" parent="CageNodes" unique_id=185322793 instance=ExtResource("5_1j67l")]
 position = Vector2(755, 632)
+
+[node name="Ally2" parent="CageNodes/Cage2" unique_id=370705651 instance=ExtResource("6_uquup")]
 
 [node name="Cage3" parent="CageNodes" unique_id=813922717 instance=ExtResource("5_1j67l")]
 position = Vector2(1093, -4939)
 
+[node name="Ally2" parent="CageNodes/Cage3" unique_id=1495126537 instance=ExtResource("6_uquup")]
+
 [node name="Cage4" parent="CageNodes" unique_id=842838845 instance=ExtResource("5_1j67l")]
 position = Vector2(3131, -4928)
 
+[node name="Ally2" parent="CageNodes/Cage4" unique_id=1662652411 instance=ExtResource("6_uquup")]
+
 [node name="Cage5" parent="CageNodes" unique_id=1809094199 instance=ExtResource("5_1j67l")]
 position = Vector2(4081, -4969)
+
+[node name="Ally2" parent="CageNodes/Cage5" unique_id=368185119 instance=ExtResource("6_uquup")]
 
 [node name="EnemyNodes" type="Node2D" parent="." unique_id=766459780]
 
@@ -136,22 +198,31 @@ texture = ExtResource("16_jarh8")
 [node name="Mantis" parent="FinalScene" unique_id=1547063427 instance=ExtResource("17_jarh8")]
 position = Vector2(317, 25)
 
-[node name="GuillotineFrame" type="Sprite2D" parent="FinalScene" unique_id=867070228]
-position = Vector2(-530, 73)
-texture = ExtResource("18_s7la1")
-
-[node name="GuillotineBlade" type="Sprite2D" parent="FinalScene" unique_id=613124824]
-position = Vector2(-575, 360)
-texture = ExtResource("19_rtloh")
-
 [node name="AnimationPlayer" type="AnimationPlayer" parent="FinalScene" unique_id=463287977]
 libraries/ = SubResource("AnimationLibrary_rtloh")
 
-[node name="MantisHead" type="Sprite2D" parent="FinalScene" unique_id=1344774744]
-position = Vector2(-108, 110)
+[node name="Ants" type="Node2D" parent="FinalScene" unique_id=279309824]
+
+[node name="Guillotine" type="Node2D" parent="FinalScene" unique_id=543758986]
+position = Vector2(-1202, -40)
+
+[node name="GuillotineBlade" type="Sprite2D" parent="FinalScene/Guillotine" unique_id=613124824]
+position = Vector2(8, -43)
+texture = ExtResource("19_rtloh")
+
+[node name="MantisHead" type="Sprite2D" parent="FinalScene/Guillotine" unique_id=1344774744]
+position = Vector2(-17, 239)
 texture = ExtResource("20_mnugn")
 
-[node name="Ants" type="Node2D" parent="FinalScene" unique_id=279309824]
+[node name="GuillotineFrame" type="Sprite2D" parent="FinalScene/Guillotine" unique_id=867070228]
+texture = ExtResource("18_s7la1")
+
+[node name="Rope" type="Sprite2D" parent="FinalScene/Guillotine" unique_id=1144796549]
+position = Vector2(-244, -45)
+texture = ExtResource("21_rtloh")
+
+[node name="GameAnimations" type="AnimationPlayer" parent="." unique_id=56926384]
+libraries/ = SubResource("AnimationLibrary_mnugn")
 
 [connection signal="attach_ally" from="Ant" to="." method="_on_ant_attach_ally"]
 [connection signal="kill_enemy" from="Ant" to="." method="_on_ant_kill_enemy"]

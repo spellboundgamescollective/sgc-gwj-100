@@ -9,6 +9,7 @@ signal cage_entered(ally:Ally)
 @onready var cageAudio:AudioStreamPlayer2D = $CageAudioPlayer
 @onready var allyAudio:AudioStreamPlayer2D = $AllyAudioPlayer
 @onready var sprite:Sprite2D = $CageSprite
+
 var is_occupied:bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

@@ -15,6 +15,7 @@ enum ENEMY_INTERACTIONS {
 
 @onready var projectile_path:Path2D = $ProjectilePath
 @onready var timer:Timer = $ProjectilePath/Timer
+@onready var anim_player:AnimationPlayer = $AnimationPlayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -41,12 +42,13 @@ func _process(_delta: float) -> void:
 func _on_aggro_box_body_entered(body: Node2D) -> void:
 	if(body is Player):
 		timer.start()
+	anim_player.play("label_show")
 
 func _on_aggro_box_body_exited(body: Node2D) -> void:
 	if(body is Player):
 		timer.stop()
 		timer.timeout
-
+	anim_player.play("label_hide")
 
 func _on_projectile_path_ant_player_dies() -> void:
 	ant_player_dies.emit()
