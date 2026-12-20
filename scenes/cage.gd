@@ -2,7 +2,7 @@ class_name Cage
 
 extends Area2D
 
-signal cage_entered(ally:Ally)
+signal cage_entered(cage:Cage)
 
 @onready var label:Label = $Label
 @onready var anim:AnimationPlayer = $AnimationPlayer

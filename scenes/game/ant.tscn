@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://gw8dv8qkeypy" path="res://assets/animations/main_character_attack/main_character_attack.png" id="2_btlx8"]
 [ext_resource type="Texture2D" uid="uid://c3bhhv0btog5e" path="res://assets/animations/main_character_jump/main_character_jump.png" id="2_nmhn5"]
 [ext_resource type="Texture2D" uid="uid://bnkiyuumvoe7u" path="res://assets/animations/main_character_running/main_character_running.png" id="2_svjo8"]
-[ext_resource type="AudioStream" uid="uid://8wf1a6roev2v" path="res://assets/sound_fx/Jump.wav" id="6_suv73"]
 [ext_resource type="AudioStream" uid="uid://bngxd175b46np" path="res://assets/sound_fx/Walk-01.wav" id="7_suv73"]
 [ext_resource type="AudioStream" uid="uid://bkc77rgjtupq5" path="res://assets/sound_fx/Attack.wav" id="8_rc8qg"]
 [ext_resource type="AudioStream" uid="uid://box8yh26s88da" path="res://assets/sound_fx/Walk-02.wav" id="8_ulsa8"]
@@ -276,21 +275,6 @@ tracks/1/keys = {
 "update": 1,
 "values": [ExtResource("2_nmhn5")]
 }
-tracks/2/type = "audio"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("AudioStreamPlayer")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.14140163,
-"stream": ExtResource("6_suv73")
-}],
-"times": PackedFloat32Array(0)
-}
-tracks/2/use_blend = true
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_cpuqi"]
 streams_count = 4

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://da8r5rtpqts6l" path="res://scenes/cage.gd" id="1_pw5cj"]
 [ext_resource type="Texture2D" uid="uid://cntuanu2k2qif" path="res://assets/ant cage.png" id="2_pw5cj"]
+[ext_resource type="Theme" uid="uid://qj8yt6f2qb5l" path="res://expedition_copy.tres" id="3_p6q3i"]
 [ext_resource type="AudioStream" uid="uid://bw2yoa5e7s8qd" path="res://assets/sound_fx/Cage Audio.wav" id="3_uihcc"]
 [ext_resource type="AudioStream" uid="uid://6uyx7pmoa6bo" path="res://assets/sound_fx/Celeb A.wav" id="4_af1gf"]
 [ext_resource type="AudioStream" uid="uid://dhr30055b5jmf" path="res://assets/sound_fx/Celeb B.wav" id="5_p6q3i"]
@@ -93,10 +94,12 @@ shape = SubResource("RectangleShape2D_m80j2")
 [node name="Label" type="Label" parent="." unique_id=568712023]
 modulate = Color(1, 1, 1, 0)
 z_index = 2
-offset_left = -117.0
-offset_top = -327.0
-offset_right = 110.0
-offset_bottom = -239.0
+offset_left = -141.0
+offset_top = -229.0
+offset_right = 237.0
+offset_bottom = -141.0
+theme = ExtResource("3_p6q3i")
+theme_override_font_sizes/font_size = 54
 text = "Free them! Viva la revolution!"
 
 [node name="Label2" type="Label" parent="." unique_id=1917148893]
@@ -106,6 +109,7 @@ offset_left = -117.0
 offset_top = -327.0
 offset_right = 110.0
 offset_bottom = -239.0
+theme = ExtResource("3_p6q3i")
 text = "Free them! Viva la revolution!"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=179451248]

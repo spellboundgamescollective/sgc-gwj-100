@@ -13,19 +13,27 @@ size_flags_vertical = 5
 bbcode_enabled = true
 text = "[font_size=48]Collaborators[/font_size]
 
-[font_size=32]Role[/font_size]
-Ramble - Programming & Animations
+[font_size=32]Roles[/font_size]
+Ramble - Programming & Godot Animations
 [url=https://chromaticlux.square.site]Lux Jean - Art[/url]
-[url=url=https://www.emanon.studio]John Larson - Audio & Music[/url]
+[url=url=https://www.emanon.studio]John Larson - Music & Audio[/url]
 Solar-Punkster - Game Design & Level Design
 Sam Breuer - Programming & Audio
 
 
-[font_size=48]Sourceshttps://creativecommons.org/publicdomain/zero/1.0/[/font_size]
+[font_size=48]Sources[/font_size]
 [font_size=32]Mobile UI Buttons[/font_size]
-Author: [url=https://opengameart.org/users/evercrazy]EverCrazy[/url]
+Author: [url=https ://opengameart.org/users/evercrazy]EverCrazy[/url]
 Source: [url=https://opengameart.org/content/onscreen-controls-evercrazy]Link[/url]  
 License: [url=https://creativecommons.org/publicdomain/zero/1.0/]CC0 1.0 Universal[/url]
+
+[font_size=32]Addons Used[/font_size]
+Cheatsheet Viewer by Christophe ([url=https://github.com/Qaqelol/CheatsheetViewer]Source[/url])
+Godot Git by Markus Steen ([url=https://github.com/mssbabou/Godot-Git]Source[/url])
+Godot Vim by hmdfrds ([url=https://github.com/hmdfrds/godot-vim]Source[/url])
+Live Mixer by Studio Interrupt, Ltd. ([url=https://github.com/dxsaigon/godot-live-mix]Source[/url])
+Maaack's Game Template by Maaack ([url=https://github.com/Maaack/Godot-Game-Template]Source[/url])
+
 
 [font_size=24]Godot Engine Logo[/font_size]
 Author: Andrea Calabró  

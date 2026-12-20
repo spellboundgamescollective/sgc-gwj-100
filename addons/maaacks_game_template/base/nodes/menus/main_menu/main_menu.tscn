@@ -132,6 +132,7 @@ layout_mode = 2
 text = "Exit"
 
 [node name="VersionMargin" type="MarginContainer" parent="." unique_id=1732528471]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -145,10 +146,12 @@ theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
 [node name="VersionContainer" type="Control" parent="VersionMargin" unique_id=1603969262]
+visible = false
 layout_mode = 2
 mouse_filter = 2
 
 [node name="VersionLabel" type="Label" parent="VersionMargin/VersionContainer" unique_id=793266470]
+visible = false
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0

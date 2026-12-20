@@ -353,7 +353,6 @@ script = ExtResource("1_darf4")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1131469200]
 texture = SubResource("AtlasTexture_darf4")
-offset = Vector2(0, 4)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1688948588]
 libraries/ = SubResource("AnimationLibrary_lwx6x")

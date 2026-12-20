@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://viksumcw2uly" path="res://scenes/enemy.gd" id="1_7p1mj"]
 [ext_resource type="Texture2D" uid="uid://c41siw87q6hcd" path="res://assets/animations/beetle_spray/beetle_spray.png" id="2_md0e3"]
 [ext_resource type="Script" uid="uid://insl6yjgodi7" path="res://scenes/projectile_path.gd" id="3_4ra3w"]
+[ext_resource type="Theme" uid="uid://qj8yt6f2qb5l" path="res://expedition_copy.tres" id="4_5uy6h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7p1mj"]
 size = Vector2(247, 163)
@@ -188,7 +189,6 @@ _data = {
 point_count = 4
 
 [node name="Enemy" type="Node2D" unique_id=1662626525]
-position = Vector2(0, -4)
 script = ExtResource("1_7p1mj")
 
 [node name="InteractBox" type="Area2D" parent="." unique_id=1924794868]
@@ -198,7 +198,6 @@ position = Vector2(-10, 52)
 shape = SubResource("RectangleShape2D_7p1mj")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=185077698]
-position = Vector2(-1, 88)
 rotation = -0.8813913
 texture = SubResource("AtlasTexture_4ra3w")
 
@@ -212,14 +211,14 @@ position = Vector2(-4.9375, 0)
 shape = SubResource("RectangleShape2D_m80j2")
 
 [node name="ProjectilePath" type="Path2D" parent="." unique_id=398897602]
-position = Vector2(-79, 161)
+position = Vector2(0, 60)
 rotation = 3.1415927
 scale = Vector2(0.93878824, 1)
 curve = SubResource("Curve2D_5uy6h")
 script = ExtResource("3_4ra3w")
 
 [node name="Timer" type="Timer" parent="ProjectilePath" unique_id=239847482]
-wait_time = 1.5
+wait_time = 2.0
 
 [node name="Label" type="Label" parent="." unique_id=491040571]
 modulate = Color(1, 1, 1, 0)
@@ -227,6 +226,7 @@ offset_left = -154.0
 offset_top = 10.0
 offset_right = 152.0
 offset_bottom = 33.0
+theme = ExtResource("4_5uy6h")
 text = "Attack them and take back your colony!"
 
 [connection signal="body_entered" from="InteractBox" to="." method="_on_interact_box_body_entered"]

@@ -15,6 +15,7 @@ const TPS = 60 # Ticks per second in _physics_process()
 var cages:Array[StringName] = ["cage1", "cage2"]
 var tick_spacing:int = roundi(TPS*spacing)
 var counter:int = 0
+var win_condition:bool = false
 
 @onready var ts_left:TouchScreenButton = $Ant/TouchScreenLeft
 @onready var ts_right:TouchScreenButton = $Ant/TouchScreenRight
@@ -23,6 +24,7 @@ var counter:int = 0
 @onready var player:Player = $Ant
 @onready var game_anim:AnimationPlayer = $GameAnimations
 @onready var final_anim:AnimationPlayer = $FinalScene/FinalSceneAnimationPlayer
+@onready var block:StaticBody2D = $Block
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -32,7 +34,7 @@ func _ready() -> void:
 		ts_down.hide()
 		ts_up.hide()
 	
-	#final_anim.play("final")
+	final_anim.play("final")
 	
 
 func _process(_delta:float) -> void:
@@ -93,3 +95,13 @@ func _on_enemy_ant_player_dies() -> void:
 	await player.death_anim()
 	await get_tree().create_timer(0.2).timeout
 	level_lost.emit()
+
+
+func _on_final_scene_trigger_body_entered(body: Node2D) -> void:
+	if(body is Player):
+		final_anim.play("final") 
+
+
+func _on_ant_win_condition() -> void:
+	win_condition = true
+	block.queue_free()

@@ -21,6 +21,7 @@ var prev_pos_diff:Vector2
 
 func _ready() -> void:
 	anim_tree.active = true
+	set_physics_process(true)
 
 func _process(_delta:float) -> void:
 	anim_tree.set("parameters/move/blend_position", blend_position)

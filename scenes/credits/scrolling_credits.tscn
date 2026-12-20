@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://d0qa2q67eyifl"]
 
-[ext_resource type="Script" path="res://scenes/credits/scrolling_credits.gd" id="1_hgjqm"]
-[ext_resource type="PackedScene" path="res://scenes/credits/credits_label.tscn" id="2_cxj1u"]
+[ext_resource type="Theme" uid="uid://qj8yt6f2qb5l" path="res://expedition_copy.tres" id="1_cxj1u"]
+[ext_resource type="Script" uid="uid://blajhtain4j8m" path="res://scenes/credits/scrolling_credits.gd" id="1_hgjqm"]
+[ext_resource type="PackedScene" uid="uid://ueriokinin7q" path="res://scenes/credits/credits_label.tscn" id="2_cxj1u"]
 
 [node name="ScrollingCredits" type="Control" unique_id=1162279489]
 layout_mode = 3
@@ -10,6 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_cxj1u")
 script = ExtResource("1_hgjqm")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1039720129]
@@ -33,6 +35,54 @@ layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(1280, 0)
 layout_mode = 2
+text = "[font_size=48]Collaborators[/font_size]
+
+[font_size=32]Roles[/font_size]
+Ramble - Programming & Godot Animations
+[url=https://chromaticlux.square.site]Lux Jean - Art[/url]
+[url=url=https://www.emanon.studio]John Larson - Music & Audio[/url]
+Solar-Punkster - Game Design & Level Design
+Sam Breuer - Programming & Audio
+
+
+[font_size=48]Sources[/font_size]
+[font_size=32]Mobile UI Buttons[/font_size]
+Author: [url=https ://opengameart.org/users/evercrazy]EverCrazy[/url]
+Source: [url=https://opengameart.org/content/onscreen-controls-evercrazy]Link[/url]  
+License: [url=https://creativecommons.org/publicdomain/zero/1.0/]CC0 1.0 Universal[/url]
+
+[font_size=32]Addons Used[/font_size]
+Cheatsheet Viewer by Christophe ([url=https://github.com/Qaqelol/CheatsheetViewer]Source[/url])
+Godot Git by Markus Steen ([url=https://github.com/mssbabou/Godot-Git]Source[/url])
+Godot Vim by hmdfrds ([url=https://github.com/hmdfrds/godot-vim]Source[/url])
+Live Mixer by Studio Interrupt, Ltd. ([url=https://github.com/dxsaigon/godot-live-mix]Source[/url])
+Maaack's Game Template by Maaack ([url=https://github.com/Maaack/Godot-Game-Template]Source[/url])
+
+
+[font_size=24]Godot Engine Logo[/font_size]
+Author: Andrea Calabró  
+Source: [url=https://godotengine.org/press/]godotengine.org : press[/url]  
+License: [url=https://github.com/godotengine/godot/blob/master/LOGO_LICENSE.txt]CC BY 4.0 International[/url] 
+
+[font_size=48]Tools[/font_size]
+[font_size=24]Godot[/font_size]
+[img=80]res:///assets/godot_engine_logo/logo_vertical_color_dark.png[/img]  
+Author: [url=https://godotengine.org/contact]Juan Linietsky, Ariel Manzur, and contributors[/url]  
+Source: [url=https://godotengine.org/]godotengine.org[/url]  
+License: [url=https://github.com/godotengine/godot/blob/master/LICENSE.txt]MIT License[/url] 
+
+[font_size=24]Godot Game Template[/font_size]
+[img=80]res:///assets/plugin_logo/logo.png[/img]  
+Author: [url=https://github.com/Maaack/Godot-Game-Template/graphs/contributors]Marek Belski and contributors[/url]  
+Source: [url=https://github.com/Maaack/Godot-Game-Template]github: Godot-Game-Template[/url]  
+License: [url=LICENSE.txt]MIT License[/url]  
+
+[font_size=24]Git[/font_size]
+[img=80]res:///assets/git_logo/Git-Logo-2Color.png[/img]  
+Author: [url=https://github.com/torvalds]Linus Torvalds[/url]  
+Source: [url=https://git-scm.com/downloads]git-scm.com[/url]  
+License: [url=https://opensource.org/licenses/GPL-2.0]GNU General Public License version 2[/url]
+"
 
 [node name="FooterSpace" type="Control" parent="ScrollContainer/VBoxContainer" unique_id=1703782196]
 unique_name_in_owner = true

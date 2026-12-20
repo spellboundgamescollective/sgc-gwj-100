@@ -4,6 +4,7 @@ extends CharacterBody2D
 signal player_dies
 signal attach_ally(ally_number:Ally)
 signal kill_enemy(enemy:Enemy)
+signal win_condition
 
 const SPEED = 500.0
 const JUMP_VELOCITY = -1250
@@ -27,11 +28,13 @@ var dead:bool = false
 @onready var anim_tree:AnimationTree = $AnimationTree
 @onready var sprite:Sprite2D = $Sprite
 @onready var anim_player:AnimationPlayer = $AnimationPlayer
+@onready var audio:AudioStreamPlayer = $AudioStreamPlayer
 
 @onready var state_machine:AnimationNodeStateMachinePlayback = $AnimationTree.get("parameters/playback")
 func _ready() -> void:
 	anim_tree.active = true
 	killer_enemy.toughness = -1
+	audio.stream = load("res://assets/sound_fx/Jump.wav")
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
@@ -46,6 +49,10 @@ func _process(_delta: float) -> void:
 	
 	anim_tree.set("parameters/move/blend_position", blend_position)
 
+	if (num_allies >= 5):
+		win_condition.emit()
+		
+		
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta * 3
@@ -60,6 +67,7 @@ func _physics_process(delta: float) -> void:
 
 	if _jump_buffer_timer > 0.0 and _coyote_timer > 0.0:
 		velocity.y = JUMP_VELOCITY
+		audio.play()
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
 
@@ -97,16 +105,12 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		player_dies.emit()
 	pass # Replace with function body.
 
-#func _on_cage_body_entered(body: Node2D, extra_arg_0: int) -> void:
-#	if (body is Player):
-#		in_cage = extra_arg_0
+func _on_cage_body_entered(cage:Cage) -> void:
+		in_cage = cage
 
 func _on_cage_body_exited(body: Node2D) -> void:
 	if (body is Player):
 		in_cage = null
-
-func _on_cage_entered(cage:Cage) -> void:
-	in_cage = cage
 
 func _on_enemy_interact(enemy: Enemy) -> void:
 	if num_allies >= enemy.toughness:
