@@ -53,6 +53,10 @@ window/stretch/aspect="expand"
 
 enabled=PackedStringArray("res://addons/cheatsheet_viewer/plugin.cfg", "res://addons/game_state_saver/plugin.cfg", "res://addons/godot_git/plugin.cfg", "res://addons/godot_vim/plugin.cfg", "res://addons/live_mixer/plugin.cfg", "res://addons/maaacks_game_template/plugin.cfg", "res://addons/maaacks_music_controller/plugin.cfg", "res://addons/maaacks_ui_sound_controller/plugin.cfg", "res://addons/plugin_updater/plugin.cfg")
 
+[gui]
+
+theme/custom="res://resources/themes/expedition.tres"
+
 [input]
 
 left={
