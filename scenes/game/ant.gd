@@ -101,26 +101,25 @@ enum ENEMY_INTERACTIONS {
 	EXIT_KILL
 }
 
-func _on_enemy_1_enemy_interact(interaction: int) -> void:
-	match interaction:
-		ENEMY_INTERACTIONS.ENTER_DEATH:
-			dead = true
-		ENEMY_INTERACTIONS.ENTER_KILL:
-			can_kill = 1
-		ENEMY_INTERACTIONS.EXIT_KILL:
-			can_kill = 0
-	pass # Replace with function body.
+#func _on_enemy_1_enemy_interact(interaction: int) -> void:
+#	match interaction:
+#		ENEMY_INTERACTIONS.ENTER_DEATH:
+#			dead = true
+#		ENEMY_INTERACTIONS.ENTER_KILL:
+#			can_kill = 1
+#		ENEMY_INTERACTIONS.EXIT_KILL:
+#			can_kill = 0
+#	pass # Replace with function body.
 
 
-func _on_enemy_2_enemy_interact(interaction: int) -> void:
-	match interaction:
-		ENEMY_INTERACTIONS.ENTER_DEATH:
-			dead = true
-		ENEMY_INTERACTIONS.ENTER_KILL:
-			can_kill = 2
-		ENEMY_INTERACTIONS.EXIT_KILL:
-			can_kill = 0
-
+#func _on_enemy_2_enemy_interact(interaction: int) -> void:
+#	match interaction:
+#		ENEMY_INTERACTIONS.ENTER_DEATH:
+#			dead = true
+#		ENEMY_INTERACTIONS.ENTER_KILL:
+#			can_kill = 2
+#		ENEMY_INTERACTIONS.EXIT_KILL:
+#			can_kill = 0
 
 func _on_enemy_enemy_interact(interaction: int, extra_arg_0: int) -> void:
 	match interaction:

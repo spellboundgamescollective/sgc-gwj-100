@@ -15,6 +15,7 @@ var pos_diff:Vector2
 var prev_pos_diff:Vector2
 
 @onready var anim_tree:AnimationTree = $AnimTree
+@onready var anim_player:AnimationPlayer = $AnimationPlayer
 @onready var sprite:Sprite2D = $Sprite
 
 func _ready() -> void:
@@ -38,7 +39,9 @@ func _physics_process(_delta: float) -> void:
 		elif signf(pos_diff.x == 0) and signf(prev_pos_diff.x) == -1:
 			sprite.flip_h = false
 
-
 	#prev_position[ally_number-1] = global_position
 	prev_position = global_position
 	prev_pos_diff = pos_diff
+	
+func stop_animation() -> void:
+	pos_diff = Vector2(0,0)	
