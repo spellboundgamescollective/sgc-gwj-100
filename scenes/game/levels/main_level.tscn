@@ -799,7 +799,7 @@ position = Vector2(3869, -526)
 position = Vector2(6285, -2198)
 
 [node name="Ally2" parent="CageNodes/Cage2" unique_id=370705651 instance=ExtResource("6_uquup")]
-position = Vector2(4457, -7681)
+position = Vector2(8, -16)
 
 [node name="Cage3" parent="CageNodes" unique_id=813922717 instance=ExtResource("5_1j67l")]
 position = Vector2(-1723, -2822)
