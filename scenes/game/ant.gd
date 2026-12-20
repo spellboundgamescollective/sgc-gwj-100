@@ -28,7 +28,6 @@ var dead:bool = false
 @onready var sprite:Sprite2D = $Sprite
 
 @onready var state_machine:AnimationNodeStateMachinePlayback = $AnimationTree.get("parameters/playback")
-
 func _ready() -> void:
 	anim_tree.active = true
 	killer_enemy.toughness = -1

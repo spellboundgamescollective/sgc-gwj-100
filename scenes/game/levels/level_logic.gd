@@ -62,7 +62,6 @@ func _on_projectile_one_path_ant_player_dies() -> void:
 func _on_ant_attach_ally(ally: Ally) -> void:
 	if !allies.has(ally):
 		allies.push_back(ally)
-		GameStateService.save_game_state("res://resources/game_state")
 	pass # Replace with function body.
 
 func _on_ant_kill_enemy(enemy:Enemy) -> void:

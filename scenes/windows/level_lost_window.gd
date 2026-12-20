@@ -20,8 +20,7 @@ func _on_main_menu_button_pressed() -> void:
 	main_menu_confirmation.show()
 
 func _on_close_button_pressed() -> void:
-	#restart_pressed.emit()
-	GameStateService.load_game_state("res://resources/game_state")
+	restart_pressed.emit()
 	close()
 
 func _on_main_menu_confirmation_confirmed() -> void:
